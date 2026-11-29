@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Vela — Demo of the DAV presentation stack</title>
+<meta name="description" content="Casa Vela: one fictional villa, shown with each method of the digitalAIventures presentation stack. Quality tests with their real production cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#efe8dc;--mute:rgba(239,232,220,.62);--gold:#c9a15f;--bg:#070a0f;--card:#0d121a;--line:rgba(239,232,220,.16)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;line-height:1.6}
+body.lock{overflow:hidden}
+.wrap{max-width:46rem;margin:0 auto;padding:0 clamp(1.1rem,5vw,2rem)}
+header{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#0b1b36 center 60%/cover no-repeat;margin-bottom:2.4rem}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,15,.5) 0%,rgba(7,10,15,.05) 30%,rgba(7,10,15,.55) 68%,var(--bg) 100%)}
+header .wrap{position:relative;width:100%;padding-bottom:1.2rem;padding-top:max(1.2rem,env(safe-area-inset-top))}
+.eyebrow{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(3.6rem,16vw,7rem);line-height:.9;margin:.4rem 0 .5rem}
+h1 i{color:var(--gold)}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.3rem,4.6vw,1.8rem);line-height:1.2}
+.lead{color:var(--mute);font-size:.94rem;max-width:36rem;margin-bottom:2.2rem}
+.lead b{color:var(--ink);font-weight:400}
+h2.sec{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:1.4rem}
+.shot{position:relative;aspect-ratio:16/10;background:#0b1b36 center/cover no-repeat}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,18,26,0) 45%,rgba(13,18,26,.92) 100%)}
+.shot .tag{position:absolute;left:1rem;top:1rem;z-index:1;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;background:rgba(7,10,15,.6);border:1px solid var(--line);padding:.35rem .65rem;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.shot .n{position:absolute;left:1rem;bottom:.5rem;z-index:1;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.6rem;color:var(--gold);line-height:1}
+.body{padding:1rem 1.1rem 1.1rem}
+.body h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.7rem;line-height:1.1;margin-bottom:.35rem}
+.body p{color:var(--mute);font-size:.9rem}
+.row{display:flex;gap:.6rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+button{font-family:Inter,sans-serif;cursor:pointer;border-radius:999px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;padding:.8rem 1.25rem;transition:background .25s,color .25s,border-color .25s}
+.open{background:var(--gold);border:1px solid var(--gold);color:var(--bg);font-weight:500}
+.more{background:none;border:1px solid var(--line);color:var(--ink);display:inline-flex;align-items:center;gap:.5rem}
+.more i{display:inline-block;width:.45rem;height:.45rem;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.more[aria-expanded="true"] i{transform:rotate(-135deg) translateY(-2px)}
+.size{font-size:.62rem;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.fold.on{grid-template-rows:1fr}
+.fold>div{overflow:hidden}
+.in{padding:1.1rem 0 .2rem;border-top:1px solid var(--line);margin-top:1.1rem}
+.in h4{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 .4rem}
+.in p,.in li{color:var(--mute);font-size:.86rem}
+.in ul{list-style:none;margin:0 0 1rem}
+.in li{padding-left:1rem;position:relative;margin-bottom:.25rem}
+.in li::before{content:"";position:absolute;left:0;top:.62em;width:.35rem;height:1px;background:var(--gold)}
+.in p{margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;margin-bottom:.7rem;font-size:.86rem}
+td{padding:.5rem 0;border-bottom:1px solid var(--line);color:var(--mute);vertical-align:top}
+td:last-child{text-align:right;color:var(--ink);white-space:nowrap;padding-left:.8rem}
+tr.tot td{border-bottom:none;color:var(--ink);font-weight:400}
+tr.tot td:last-child{font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--gold)}
+.fine{font-size:.74rem !important;line-height:1.55}
+.next{border:1px dashed var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.4rem}
+.next li{list-style:none;color:var(--mute);font-size:.88rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.next li:last-child{border-bottom:none}
+.next b{color:var(--ink);font-weight:400}
+footer{color:var(--mute);font-size:.72rem;padding:1.2rem 0 calc(2.4rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:2rem}
+footer a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
+/* stage: a test opened over the landing */
+#stage{position:fixed;inset:0;z-index:50;background:var(--bg);display:none}
+#stage.on{display:block}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#stage .clip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#05070b}
+#stage .clip video{width:100%;height:100%;object-fit:contain;background:#05070b}
+#stage .clip .cc{position:absolute;left:0;right:0;bottom:0;padding:2.2rem clamp(1.1rem,5vw,2rem) calc(1.3rem + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(7,10,15,0),rgba(7,10,15,.88) 45%);pointer-events:none}
+#stage .clip .cc b{display:block;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:1.6rem;line-height:1.1;margin-bottom:.25rem}
+#stage .clip .cc span{display:block;color:var(--mute);font-size:.8rem;line-height:1.5}
+#stage .clip .pp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;background:rgba(7,10,15,.6);border:1px solid var(--line);border-radius:999px;padding:.7rem 1.1rem;opacity:0;transition:opacity .25s;pointer-events:none}
+#stage .clip.paused .pp{opacity:1}
+#sw{position:absolute;z-index:3;left:30%;right:.6rem;bottom:calc(1rem + env(safe-area-inset-bottom));display:flex;gap:.22rem;justify-content:flex-start;align-items:center}
+#sw button{flex:0 0 auto;padding:.56rem .5rem;font-size:.52rem;letter-spacing:.1em;background:rgba(7,10,15,.62);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#sw.col{left:auto;right:.6rem;bottom:calc(4.4rem + env(safe-area-inset-bottom));flex-direction:column;align-items:flex-end}
+#sw button.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:500}
+#stage .clip .cc{padding-bottom:calc(4.3rem + env(safe-area-inset-bottom))}
+.clips{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.clips h4{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 .35rem}
+.clips p{color:var(--mute);font-size:.84rem;margin-bottom:.8rem}
+.clips .row{margin-top:0}
+.clips button{background:none;border:1px solid var(--line);color:var(--ink)}
+#back{position:absolute;z-index:2;left:50%;transform:translateX(-50%);top:max(.7rem,env(safe-area-inset-top));background:rgba(7,10,15,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink);padding:.55rem .95rem;font-size:.56rem}
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0e105d3195f435e8604d69624ef01b1"}'></script><!-- End Cloudflare Web Analytics -->
+<meta property="og:title" content="Casa Vela Demo of the DAV presentation stack" />
+<meta property="og:description" content="A technical demonstration showcasing various AI-generated 3D presentation methods for a fictional cliffside villa." />
+<meta property="og:url" content="https://bright-parcel-ve9q.here.now/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://here.now/og/bright-parcel-ve9q.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta name="twitter:image" content="https://here.now/og/bright-parcel-ve9q.jpg" />
+<meta name="twitter:card" content="summary_large_image" /></head>
+<body>
+<header id="hd"><div class="wrap">
+  <div class="eyebrow">digitalAIventures · presentation stack</div>
+  <h1>Casa <i>Vela</i></h1>
+  <div class="sub">Demo of the DAV presentation stack</div>
+</div></header>
+
+<main class="wrap">
+  <p class="lead">One fictional cliffside villa, shown with each method the stack can produce, from a single still image. <b>Every test below is the same house.</b> Open one to try it with your fingers; unfold it to see how it was made and what it really cost to produce.</p>
+
+  <h2 class="sec">Quality tests</h2>
+  <div id="cards"></div>
+
+  <h2 class="sec">Coming next</h2>
+  <ul class="next" id="next"></ul>
+
+  <footer>Casa Vela is fictional. All imagery is AI-generated. 3D views and scene made with World Labs Atlas; test material, non-commercial. Concept and build: <a href="https://dav-llc.com/" rel="noopener">digitalAIventures LLC</a>.</footer>
+</main>
+
+<div id="stage" aria-hidden="true"><button id="back">← All tests</button></div>
+
+<script>
+(function(){
+var CFG={"hero": "https://models.dav-llc.com/atlas/casa-vela/20261124/casa_vela_poster.jpg", "costNote": "Production cost of this demo, not a client price. Hours are approximate and include the trial and error of a first run. They exclude the stack itself (connectors, viewers and methods), built over months.", "tests": [{"id": "teaser2", "tag": "Nov 2026 · teaser, from one still", "title": "The held film", "poster": "https://models.dav-llc.com/casa-vela/films3b/20261126/oposter.webp", "src": "./teaser.html", "load": "about 14 MB per film", "blurb": "The first film's idea rebuilt from the one hero still and nothing else, as two films you switch between: a level orbit with the house held dead centre, and the visit, which comes down from high over the headland to walking height, along the terrace and past the lit glass, out over the sea and back up. Every frame enlarged 2x. Swipe or hold to move. Two fingers zoom and pan, and when you stop the full 1440 x 2560 frame comes in.", "method": ["From the hero still alone: a first pass of nine views with depth, used only to find where the house really sits (its centre is triangulated from five of them)", "Orbit: 16 views on one circle around that centre, same height and distance; the eight at every 45 degrees are the key pictures", "The visit: ten key pictures on a story path: the bird view, the hero still, down the drive to the steps, along the terrace, round the corner to the sea side, out over the water looking back at the glass, then the climb back to the bird view", "Every key picture enlarged 2x (Bria Increase Resolution), then one image-to-video hop between each pair of key pictures (wan 2.2 turbo): 8 for the orbit, 10 for the visit", "Camera speed evened out by measuring the movement in each hop; light evened frame by frame so it does not jump at the joins. In the visit the camera motion is also smoothed across every join, and the corners slow down instead of stopping", "The frames the player uses (320 of the orbit, 400 of the visit) enlarged 2x with a video upscaler (Bytedance); the 480 x 854 sheets are cut from the 1440 x 2560 frames"], "limits": ["Recordings, not 3D: you travel along the one path of each film", "Everything except the front is the model's invention, and the back of the house is not identical between the two films", "Fine texture (stone, plants, water) is redrawn by the video model on every hop", "Zoom: once you stop, the full 1440 x 2560 frame is shown. It is an enlargement of the video model's 720 x 1280, so it is cleaner, not more detailed: a very close zoom is still soft", "The visit has a short sideways slide at the corner onto the sea-side terrace", "Only one film is held in memory at a time, so switching reloads"], "cost": [["Orbit on a clean repeat: views $0.27, upscales $0.32, hops $0.80", "$1.39"], ["The visit on a clean repeat: key views $0.11, upscales $0.40, hops $1.00", "$1.51"], ["2x video upscale of both films (Bytedance)", "$0.33"], ["Generation, both films", "$3.23", 1], ["Trial and error (the first flyby, earlier versions, wasted passes, upscaler samples)", "about $7.50"], ["Assisted work, about 8 h at EUR 50/h", "EUR 400"], ["Production value", "about EUR 405", 1]], "links": {"title": "Where it started", "items": [["The September film", "https://casa-vela.dav-llc.com/", "the first version: one path, seven relay hops with no end picture, so the house drifts on the far side. $1.52 of generation. Kept as the starting point."]]}}, {"id": "fly", "tag": "Nov 2026 · draft", "title": "Fly it yourself", "poster": "https://models.dav-llc.com/atlas/casa-vela/20261124/casa_vela_fly_poster.jpg", "src": "./fly.html", "load": "about 8 MB", "blurb": "The same still turned into a real 3D scene. No recording: drag to orbit and change height, pinch to come closer, and every angle is drawn live on your phone. The house always stays in frame.", "method": ["Depth and camera estimated from the one master still", "24 matching views generated at exact camera positions (World Labs Atlas)", "Views rebuilt as a Gaussian splat (draft pass, 524,000 splats)", "Custom orbit viewer with preset views, a tour and three lenses"], "limits": ["Draft pass: soft edges, streaks in the sky, specks near the limits", "No full orbit: only the front and the sea side were generated (24 views), so nothing exists behind the house in this scene. The flight zone is about 95 degrees; beyond it the far end of the terrace was seen by too few views and smears", "The mist of the still is frozen into the scene"], "cost": [["View and scene generation", "$0.80"], ["Assisted work, about 1.5 h at €50/h", "€75"], ["Production value", "about €76", 1]]}, {"id": "around", "tag": "Nov 2026 · draft, full circle", "title": "All the way around", "poster": "https://models.dav-llc.com/atlas/casa-vela/20261125/casa_vela_around_card2.jpg", "src": "./around.html", "load": "7 MB to start, 21 MB in all", "blurb": "The same scene as a full circle: fly behind the house, over the hill side and back to the sea. Three cheap draft scenes, one shown at a time. Good enough for a quick first presentation.", "method": ["Mist cleaned out of the master still (masked edit, composited back onto the original)", "48 matching views in two rings: front and sea side first, then the back, generated with the first ring as reference", "Three draft scenes by sector (front, sea side, back) in one shared coordinate frame", "The viewer shows the sector you are looking from and loads the other two in the background"], "limits": ["Draft pass in each sector: the far landscape and the sky stay soft; long thin stray splats were filtered out", "A small jump where the view passes from one sector to the next (three places around the circle)", "The back of the house and the land behind it were invented by the model; the sky differs a little between sectors", "Drawing all three sectors at once gave fog and double edges, so only one is shown at a time"], "cost": [["Still clean-up, 48 views, three draft scenes", "$2.12"], ["Assisted work, about 1.5 h at €50/h", "€75"], ["Production value", "about €77", 1]]}, {"id": "refined", "tag": "Nov 2026 · refined, final exterior", "title": "The refined scene", "poster": "https://models.dav-llc.com/atlas/casa-vela/20261125/casa_vela_refined_card.jpg", "src": "./refined.html", "load": "about 33 MB, best on Wi-Fi", "blurb": "The finished exterior: one scene of two million splats, all the way around, with the sea, the cliff and the hillside sharp from where you stand. The house always stays in frame.", "method": ["A third ring of 24 views taken from the viewer's real standing distance, with the first two rings as reference", "All 72 views rebuilt as one refined scene (World Labs Atlas, two million splats)", "Always-fit framing: the distance is worked out so the whole house fits with a margin on any screen"], "limits": ["The back of the house and the land behind it were invented by the model", "The sky is not the same on every side (clear over the sea, clouds over the hill)", "The far horizon was cleaned by hand: a dark red strip floating above the sea, which the views disagreed on, was removed", "Heavy: about 33 MB and two million splats, so older phones may stutter", "Exterior only: the room behind the glass is test 6"], "cost": [["Third ring of views and the refined scene (on top of test 3's views)", "$5.30"], ["Assisted work, about 1 h at €50/h", "€50"], ["Production value", "about €55", 1]]}, {"id": "model", "tag": "Nov 2026 · solid 3D model", "title": "The model", "poster": "https://models.dav-llc.com/atlas/casa-vela/20261124/casa_vela_model_card.jpg", "src": "./model.html", "load": "about 2 MB", "blurb": "The house alone, as a solid 3D model you can turn in your hand, with a plain clay mode to judge the shape. Two engines built it side by side.", "method": ["The house cut out of the master still and of one generated side view (Seedream layerize)", "Rodin v2.5 from both views, Tripo H3.1 from the front view, run in parallel", "Light copies for the phone, full files behind a button, both in one comparison viewer"], "limits": ["Built from two views: the back of the house is each engine's guess", "Glass and the lit interior are painted on solid surfaces", "A third cut-out (sea side) came out cropped by the frame and was left out", "The Tripo full file is 63 MB: use it on Wi-Fi only"], "cost": [["Cut-outs and two model runs", "$1.18"], ["Assisted work, about 1 h at €50/h", "€50"], ["Production value", "about €51", 1]]}, {"id": "inside", "tag": "Nov 2026 · clay, all rooms", "title": "Inside, in clay", "poster": "https://models.dav-llc.com/casa-vela/interior/20261127/20261127/inside_clay_card.jpg", "src": "./inside.html", "load": "under 1 MB", "blurb": "A clay model of the whole house, every room, walked with your thumbs: left thumb walks, right thumb looks. A Rooms list, a minimap, three lenses and a tour glide you through the doorways, never through a wall.", "method": ["The floor plan: the living room as measured from the photo, the kitchen, hall, two bedrooms and a bath proposed around it", "A clay (white-card) model built from the plan: walls with real door and window openings, floors, ceilings, glazing, furniture blocks; about 2,200 triangles, also exported as a GLB", "A route graph through the doorways, so Rooms, Next and Tour glide through the openings", "Walk viewer: twin thumb sticks, minimap, 18 / 24 / 35 mm lenses; walls, furniture and glass stop you", "Replaces the first attempt, a Gaussian splat made from one still, which was too soft and covered one room only"], "limits": ["Only the living room follows the photo; every other room is my proposal", "Clay on purpose: no textures, no photo. A rendered pass on top of this model is the next test", "Light is a simple sun and a lamp per room, not a simulation", "Checked headless at phone size; not yet tried on a phone graphics chip"], "cost": [["Splat attempt, set aside: 30 views $0.36, draft $0.50, refined $5.00", "$5.86"], ["Clay model and walk viewer, no generation credits", "$0.00"], ["Generation", "$5.86", 1], ["Assisted work, about 3.5 h at €50/h, both approaches", "€175"], ["Production value", "about €180", 1]]}], "next": [["The model in the world", "the solid model placed in the scene, so the house is identical from every angle"]]};
+var $=function(id){return document.getElementById(id)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+$('hd').style.backgroundImage='url('+CFG.hero+')';
+var cards=$('cards'),CLIPS={};
+var __n=0;CFG.tests.forEach(function(t,i){
+  var c=el('article','card');c.id='card-'+t.id;
+  var s=el('div','shot','<span class="tag">'+esc(t.tag)+'</span><span class="n">'+esc(String(t.num||(++__n)))+'</span>');s.style.backgroundImage='url('+t.poster+')';
+  var b=el('div','body','<h3>'+esc(t.title)+'</h3><p>'+esc(t.blurb)+'</p>');
+  var row=el('div','row');
+  var open=el('button','open','Open');open.addEventListener('click',function(){location.hash=t.id;});
+  var more=el('button','more','How it was made · cost <i></i>');more.setAttribute('aria-expanded','false');
+  row.appendChild(open);row.appendChild(more);row.appendChild(el('span','size',esc(t.load)));
+  var fold=el('div','fold'),inner=el('div'),inn=el('div','in');
+  var h='<h4>Method</h4><ul>'+t.method.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>';
+  h+='<h4>Known limits</h4><ul>'+t.limits.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul>';
+  h+='<h4>Production cost of this demo</h4><table>';
+  t.cost.forEach(function(r){h+='<tr'+(r[2]?' class="tot"':'')+'><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';});
+  h+='</table><p class="fine">'+esc(CFG.costNote)+'</p>';
+  if(t.links){h+='<h4>'+esc(t.links.title)+'</h4><ul>'+t.links.items.map(function(l){return '<li><a href="'+esc(l[1])+'" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold)">'+esc(l[0])+'</a> · '+esc(l[2])+'</li>';}).join('')+'</ul>';}
+  inn.innerHTML=h;inner.appendChild(inn);fold.appendChild(inner);
+  more.addEventListener('click',function(){var on=!fold.classList.contains('on');fold.classList.toggle('on',on);more.setAttribute('aria-expanded',on?'true':'false');});
+  b.appendChild(row);b.appendChild(fold);
+  if(t.clips){var cl=el('div','clips','<h4>'+esc(t.clips.title)+'</h4><p>'+esc(t.clips.note)+'</p>'),cr=el('div','row');
+    t.clips.items.forEach(function(k){CLIPS[k.id]=k;var bb=el('button',null,esc(k.label));bb.addEventListener('click',function(){location.hash=k.id;});cr.appendChild(bb);});
+    cl.appendChild(cr);b.appendChild(cl);}
+  c.appendChild(s);c.appendChild(b);cards.appendChild(c);
+});
+CFG.next.forEach(function(n){$('next').appendChild(el('li',null,'<b>'+esc(n[0])+'</b> · '+esc(n[1])));});
+/* stage */
+var stage=$('stage'),frame=null;
+function show(id){var t=null;CFG.tests.forEach(function(x){if(x.id===id)t=x;});var k=CLIPS[id];
+  if(!t&&!k){if(frame){stage.removeChild(frame);frame=null;}stage.classList.remove('on');stage.setAttribute('aria-hidden','true');document.body.classList.remove('lock');return;}
+  if(frame)stage.removeChild(frame);
+  if(k){frame=el('div','clip','<div class="pp">Paused · tap to play</div><div class="cc"><b>'+esc(k.label)+'</b><span>'+esc(k.info)+'</span></div>');
+    var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=k.src;frame.insertBefore(v,frame.firstChild);
+    frame.addEventListener('click',function(){if(v.paused){v.play();frame.classList.remove('paused');}else{v.pause();frame.classList.add('paused');}});
+    stage.insertBefore(frame,stage.firstChild);stage.classList.add('on');stage.setAttribute('aria-hidden','false');document.body.classList.add('lock');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){frame.classList.add('paused');});return;}
+  frame=document.createElement('iframe');frame.setAttribute('title',t.title);frame.setAttribute('allow','fullscreen');frame.src=t.src;
+  stage.insertBefore(frame,stage.firstChild);stage.classList.add('on');stage.setAttribute('aria-hidden','false');document.body.classList.add('lock');}
+/* versions of one test, switched in place: the row sits on the test's own bottom line */
+function sw(id){var old=$('sw');if(old)old.parentNode.removeChild(old);var g=null;
+  CFG.tests.forEach(function(t){if(t.clips&&(t.id===id||t.clips.items.some(function(k){return k.id===id;})))g=t;});if(!g)return;
+  var r=document.createElement('div');r.id='sw';
+  /* on the film itself: narrow phones wrap the film's own buttons, leaving the spot beside Details free; wider screens keep them on one line, so the row stacks at the right edge instead */
+  if(id===g.id&&window.innerWidth>=400)r.className='col';
+  [{id:g.id,label:g.clips.short||'Film'}].concat(g.clips.items.map(function(k){return {id:k.id,label:k.short||k.label};})).forEach(function(o){
+    var b=el('button',null,esc(o.label));if(o.id===id)b.classList.add('on');
+    b.addEventListener('click',function(e){e.stopPropagation();if(o.id!==id){history.replaceState(null,'','#'+o.id);route();}});r.appendChild(b);});
+  stage.appendChild(r);}
+function route(){var id=location.hash.replace('#','');if(id==='film'||id.indexOf('clip-')===0){id='teaser2';} /* one teaser card: old links land on it */ show(id);sw(id);}
+$('back').addEventListener('click',function(){if(history.length>1&&window.__came){history.back();}else{history.replaceState(null,'',location.pathname+location.search);route();}});
+window.addEventListener('hashchange',function(){window.__came=true;route();});
+route();
+})();
+</script>
+</body>
+</html>

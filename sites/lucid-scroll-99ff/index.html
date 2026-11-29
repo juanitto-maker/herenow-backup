@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAV stack vs Higgsfield — AI promo video bake-off</title>
+<meta name="description" content="Same brief, same reference image, five AI video engines. What a €200 client promo film really costs to make.">
+<meta property="og:title" content="DAV stack vs Higgsfield — AI promo video bake-off">
+<meta property="og:description" content="Same brief, same reference image, five AI video engines. Watch them side by side, with real prices and times.">
+<meta property="og:image" content="https://models.dav-llc.com/higgs-bakeoff/page/posters/20261125/b_higgs.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){function a(t){document.documentElement.setAttribute('data-theme',t)}
+try{var s=localStorage.getItem('theme');if(s){a(s)}else{var h=new Date().getHours();a(h>=7&&h<19?'light':'dark')}}catch(e){a('dark')}})();
+</script>
+<style>
+:root,[data-theme="dark"]{--bg:#0f0f11;--bg-card:#18181d;--bg-soft:#141418;--bg-hero:radial-gradient(120% 90% at 20% 0%,#2a1b10 0%,#0f0f11 60%);--text:#e2e2e7;--text-muted:#8b8b95;--text-heading:#fff;--border:#2a2a35;--accent:#f97316;--accent-bg:#f9731618;--dav:#9bc46c;--dav-bg:#9bc46c1c;--hf:#c4a2ff;--hf-bg:#c4a2ff1f;--link:#60a5fa;--overlay-bg:rgba(0,0,0,.65);--dialog-bg:#1a1a1f;--shadow:0 6px 24px rgba(0,0,0,.35)}
+[data-theme="light"]{--bg:#faf6ef;--bg-card:#fff;--bg-soft:#f3eee5;--bg-hero:radial-gradient(120% 90% at 20% 0%,#f3e2cc 0%,#faf6ef 60%);--text:#34342d;--text-muted:#6a6a62;--text-heading:#1a1a18;--border:#e6e0d4;--accent:#c2671b;--accent-bg:rgba(194,103,27,.09);--dav:#4a6741;--dav-bg:rgba(74,103,65,.1);--hf:#6b46c1;--hf-bg:rgba(107,70,193,.09);--link:#2f5f8a;--overlay-bg:rgba(0,0,0,.4);--dialog-bg:#faf6ef;--shadow:0 6px 20px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:3.4rem}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;color:var(--text-heading);line-height:1.15}
+a{color:var(--link)}
+.lang-bar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;align-items:center;gap:.4rem;padding:.5rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.lang-bar .lb{background:none;border:1px solid var(--border);color:var(--text-muted);font:600 .72rem/1 Inter,sans-serif;padding:.4rem .75rem;border-radius:999px;cursor:pointer;letter-spacing:.05em}
+.lang-bar .lb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{background:var(--bg-hero);padding:4.6rem 1.25rem 2rem}
+.wrap{max-width:980px;margin:0 auto}
+.badge{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--accent-bg);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:999px;padding:.22rem .75rem;margin-bottom:.9rem}
+.hero h1{font-size:clamp(1.9rem,6.5vw,3rem);margin-bottom:.6rem}
+.hero h1 .vs{color:var(--accent)}
+.hero p.sub{color:var(--text-muted);max-width:640px;font-size:1rem}
+.mosaic{display:flex;gap:.4rem;margin:1.1rem 0 .2rem}.mosaic img{flex:1;min-width:0;aspect-ratio:9/16;object-fit:cover;border-radius:.55rem;border:1px solid var(--border)}
+@media(min-width:720px){.mosaic img{max-width:150px}}
+.strip{display:flex;flex-wrap:wrap;margin-top:1.4rem;border:1px solid var(--border);border-radius:.85rem;overflow:hidden;background:var(--bg-card)}
+.strip .c{flex:1 1 50%;padding:.75rem .85rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+@media(min-width:720px){.strip .c{flex:1 1 25%;border-bottom:none}}
+.strip .c:last-child{border-right:none}
+.strip .l{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+.strip .v{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;color:var(--text-heading)}
+section{padding:2rem 1.25rem 1rem}
+section h2{font-size:1.45rem;margin-bottom:.25rem}
+.lede{color:var(--text-muted);font-size:.9rem;margin-bottom:1rem}
+.pick{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accent-bg);border-radius:.9rem;padding:1rem 1.1rem}
+.pick h3{font-size:1.05rem;margin-bottom:.35rem}
+.pick p{font-size:.92rem}
+.row{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem 1rem;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:var(--border);border-radius:9px}
+@media(min-width:900px){.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible}}
+.card{flex:0 0 74%;max-width:300px;scroll-snap-align:start;background:var(--bg-card);border:1px solid var(--border);border-radius:.9rem;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+@media(min-width:900px){.card{max-width:none}}
+.vid{position:relative;aspect-ratio:9/16;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.tags{position:absolute;top:.5rem;left:.5rem;right:.5rem;display:flex;justify-content:space-between;gap:.3rem;pointer-events:none}
+.tag{font-size:.64rem;font-weight:600;letter-spacing:.04em;padding:.2rem .5rem;border-radius:999px;backdrop-filter:blur(6px)}
+.tag.dav{background:rgba(20,30,15,.72);color:#b9e08a}
+.tag.hf{background:rgba(35,20,60,.75);color:#d8c2ff}
+.tag.rank{background:rgba(0,0,0,.6);color:#fff}
+.tag.new{background:var(--accent);color:#fff}
+.info{padding:.75rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.info h3{font-size:1rem}
+.info .eng{font-size:.74rem;color:var(--text-muted)}
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.78rem}
+.meta span{background:var(--bg-soft);border:1px solid var(--border);border-radius:.4rem;padding:.12rem .45rem}
+.meta b{color:var(--text-heading)}
+.verdict{font-size:.84rem;border-left:3px solid var(--accent);padding-left:.55rem;margin-top:.15rem}
+.verdict small{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted)}
+.hint{font-size:.74rem;color:var(--text-muted);margin:-.2rem 0 .4rem}
+@media(min-width:900px){.hint{display:none}}
+details{border:1px solid var(--border);border-radius:.75rem;background:var(--bg-card);margin:.6rem 0}
+details summary{cursor:pointer;list-style:none;padding:.75rem .9rem;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;-webkit-tap-highlight-color:transparent}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:'+';font-size:1.1rem;color:var(--accent);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .in{padding:0 .9rem .9rem;font-size:.86rem}
+details .in p+p,details .in ul+p,details .in p+ul{margin-top:.55rem}
+details .in ul{padding-left:1.1rem}
+details .in li{margin:.2rem 0}
+.quote{font-style:italic;color:var(--text-muted)}
+.board{width:100%;border-radius:.6rem;border:1px solid var(--border);display:block;margin:.5rem 0}
+.links a{display:inline-block;margin:.15rem .4rem .15rem 0;font-size:.8rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem;background:var(--bg-card);border:1px solid var(--border);border-radius:.75rem;overflow:hidden}
+.tbl th,.tbl td{padding:.55rem .6rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);background:var(--bg-soft)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text-heading);font-weight:600}
+.who{font-size:.62rem;font-weight:700;letter-spacing:.05em;padding:.1rem .4rem;border-radius:999px;margin-right:.3rem;vertical-align:1px}
+.who.dav{background:var(--dav-bg);color:var(--dav)}.who.hf{background:var(--hf-bg);color:var(--hf)}
+.tblwrap{overflow-x:auto;border-radius:.75rem}
+.boxes{display:grid;gap:.7rem;margin-top:.9rem}
+@media(min-width:720px){.boxes{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--border);border-radius:.8rem;padding:.85rem .95rem;background:var(--bg-card);font-size:.86rem}
+.box h3{font-size:.95rem;margin-bottom:.3rem}
+.big{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text-heading)}
+.next{border:1px dashed var(--border);border-radius:.85rem;padding:1rem;background:var(--bg-soft)}
+footer{padding:2.2rem 1.25rem 4.5rem;text-align:center;font-size:.78rem;color:var(--text-muted)}
+.clink{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);cursor:pointer}
+.theme-toggle{position:fixed;bottom:5.25rem;right:1rem;z-index:150;background:var(--bg-card);border:1px solid var(--border);width:2.5rem;height:2.5rem;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:1.05rem}
+.dialog-overlay{display:none;position:fixed;inset:0;background:var(--overlay-bg);z-index:200;align-items:center;justify-content:center}
+.dialog-overlay.open{display:flex}
+.dialog-box{background:var(--dialog-bg);border:1px solid var(--border);border-radius:1rem;padding:1.6rem;max-width:300px;width:90%;text-align:center}
+.dialog-box h4{color:var(--text-heading);margin-bottom:1rem;font-size:1rem}
+.dialog-option{display:block;width:100%;padding:.65rem;margin-bottom:.6rem;border-radius:.5rem;text-decoration:none;font-weight:600;font-size:.9rem;color:#fff}
+.dialog-bot{background:#0088cc}.dialog-tg{background:#229ED9}.dialog-mail{background:#4a6741}
+.dialog-close{background:none;border:1px solid var(--border);color:var(--text-muted);cursor:pointer;font-size:.82rem;padding:.4rem 1.2rem;border-radius:.4rem;margin-top:.2rem}
+.row.wide .card{flex:0 0 88%;max-width:520px}
+.vid.w{aspect-ratio:16/9}
+@media(min-width:900px){.row.wide{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}.row.wide .card{max-width:none}}
+.verdict.j{border-left-color:var(--text-muted)}
+.inputs{margin:.1rem 0 1rem}
+.inputs h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:.3rem}
+.inputs p{font-size:.84rem;margin-bottom:.55rem}
+.inrow{display:flex;gap:.55rem;overflow-x:auto;padding:.1rem .1rem .5rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.inrow::-webkit-scrollbar{height:5px}.inrow::-webkit-scrollbar-thumb{background:var(--border);border-radius:9px}
+.inp{flex:0 0 auto;width:92px;scroll-snap-align:start;text-decoration:none;color:var(--text-muted);font-size:.68rem;line-height:1.25;display:flex;flex-direction:column;gap:.3rem}
+.inp img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:.5rem;border:1px solid var(--border);display:block;background:var(--bg-soft)}
+.inp.t img{aspect-ratio:2/3}
+.inp.w{width:156px}.inp.w img{aspect-ratio:3/2}
+.inp.p{width:125px}.inp.p img{aspect-ratio:600/501;object-fit:contain;background:#fbf8f1}
+.strip .d{display:block;font-size:.74rem;color:var(--text-muted);margin-top:.2rem;line-height:1.35}
+.snote{font-size:.72rem;color:var(--text-muted);margin-top:.45rem}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;color:var(--accent);vertical-align:-.12em;margin-right:.45rem}
+.jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin-top:1rem;max-width:560px}
+.jump a{display:flex;flex-direction:column;align-items:center;gap:.28rem;padding:.55rem .15rem .5rem;font-size:.66rem;line-height:1.15;text-align:center;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:.7rem;background:var(--bg-soft);white-space:nowrap}
+.jump a .ic{width:20px;height:20px;margin:0;stroke-width:1.25}
+details summary .st{display:inline-flex;align-items:center}
+@media(max-width:380px){.jump{gap:.25rem}.jump a{font-size:.6rem}}
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0e105d3195f435e8604d69624ef01b1"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-video" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><path d="M3 6m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z"/><path d="M9 11v-5a3 3 0 0 1 6 0v5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-dollar" viewBox="0 0 24 24"><path d="M16.7 8a3 3 0 0 0 -2.7 -2h-4a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-4a3 3 0 0 1 -2.7 -2"/><path d="M12 3v3m0 12v3"/></symbol><symbol id="i-tasks" viewBox="0 0 24 24"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol></svg>
+<div class="lang-bar" id="langbar">
+  <button class="lb" data-l="en">EN</button>
+  <button class="lb" data-l="es">ES</button>
+  <button class="lb" data-l="de">DE</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge" data-i18n="badge">Bake-off · November 2026</span>
+    <h1 data-i18n="h1">DAV stack <span class="vs">vs</span> Higgsfield</h1>
+    <p class="sub" data-i18n="sub">Same brief, same reference image, five AI video engines. Which one makes a client promo film worth €200, and what does it really cost?</p>
+    <div class="strip">
+      <div class="c"><span class="l" data-i18n="s1l">Best look</span><span class="v" data-i18n="s1v">higgs</span><span class="d" data-i18n="s1d"></span></div>
+      <div class="c"><span class="l" data-i18n="s2l">Best value</span><span class="v" data-i18n="s2v">Omni · $1.89</span><span class="d" data-i18n="s2d"></span></div>
+      <div class="c"><span class="l" data-i18n="s3l">Best director</span><span class="v" data-i18n="s3v">Grok · $1.33</span><span class="d" data-i18n="s3d"></span></div>
+      <div class="c"><span class="l" data-i18n="s4l">For sketching</span><span class="v" data-i18n="s4v">wan · ~$0.50</span><span class="d" data-i18n="s4d"></span></div>
+    </div>
+    <p class="snote" data-i18n="snote">Prices per 15-second ad film.</p>
+    <nav class="jump">
+      <a href="#story"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><span data-i18n="j1">Story ad</span></a>
+      <a href="#product"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="j2">Product ad</span></a>
+      <a href="#walk"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="j5">Walkthrough</span></a>
+      <a href="#cost"><svg class="ic" aria-hidden="true"><use href="#i-dollar"/></svg><span data-i18n="j3">Costs</span></a>
+      <a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span data-i18n="j4">Method</span></a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="pick">
+      <h3 data-i18n="pickh">Where it stands</h3>
+      <p data-i18n="pickp">Higgsfield gives the most finished look and the best one-pass direction. Our own stack gets close for about $1–2 per film: Omni as the base, Grok shot by shot when a scene must be directed exactly. A Higgsfield subscription only pays off above roughly 24 films a month (annual plan) or 68 (monthly plan).</p>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg><span data-i18n="bt">Story ad · the bakery</span></h2>
+    <p class="lede" data-i18n="bs">15 seconds. A father bakes at dawn, his daughter runs in, he lifts her up. Every engine got the same brief and the same reference image.</p>
+    <div class="inputs"><h3><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="inh">Inputs</span></h3><p data-i18n="inb"></p><div class="inrow" id="inB"></div></div>
+    <p class="hint" data-i18n="hint">Swipe sideways for all versions →</p>
+    <div class="row" id="rowB"></div>
+    <details>
+      <summary data-i18n="bdet1">What every engine was asked</summary>
+      <div class="in">
+        <p data-i18n="bbrief">“A 15-second cinematic film in several shots with hard cuts. Dawn in a white Andalusian mountain village and a small family bakery. The empty cobbled street; a small sandal steps into spilled flour on the doorstep; inside, the father works at the wood-fired oven with his back to us; the girl runs in from the left; he turns and lifts her up, both laughing. Direct it like a film director: an establishing wide, a detail insert, the entrance, camera moves with a reason, a final emotional close. No music, no words.”</p>
+        <p data-i18n="bbrief2">One-pass engines (higgs, Omni, seedance) got this text plus the reference image. For Grok and wan there is no one-pass director: Claude split the same brief into five shots and cut them by hand.</p>
+      </div>
+    </details>
+    <details>
+      <summary data-i18n="bdet2">Judge notes (frame by frame)</summary>
+      <div class="in" id="notesB"></div>
+    </details>
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="at">Product ad · olive oil</span></h2>
+    <p class="lede" data-i18n="as">10 seconds. Olive grove at dawn, a dew drop, the pour, the hero bottle. The label text must stay exact: “ACEITE DE OLIVA VIRGEN EXTRA / ALPUJARRA”.</p>
+    <div class="inputs"><h3><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="inh">Inputs</span></h3><p data-i18n="ina"></p><div class="inrow" id="inA"></div></div>
+    <p class="hint" data-i18n="hint">Swipe sideways for all versions →</p>
+    <div class="row" id="rowA"></div>
+    <details>
+      <summary data-i18n="adet1">What every engine was asked</summary>
+      <div class="in">
+        <p data-i18n="abrief">“A 10-second premium product film in several shots with hard cuts. Dawn over terraced olive groves on an Andalusian mountainside, mist in the valley. A close detail of a ripe olive with a drop of dew. In a dark studio, oil pours from the bottle into a small clay dish. The hero shot: the bottle on a slate slab, a warm light sweeping across the label while the camera arcs and settles. The bottle and the label text never change.”</p>
+      </div>
+    </details>
+    <details>
+      <summary data-i18n="adet2">Judge notes (frame by frame)</summary>
+      <div class="in" id="notesA"></div>
+    </details>
+  </div>
+</section>
+
+<section id="walk">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="wt">Property walkthrough · village house</span></h2>
+    <p class="lede" data-i18n="ws">30 seconds, horizontal 16:9.</p>
+    <div class="inputs"><h3><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="inh">Inputs</span></h3><p data-i18n="inc"></p><div class="inrow" id="inC"></div></div>
+    <p class="hint" data-i18n="hint">Swipe sideways for all versions →</p>
+    <div class="row wide" id="rowC"></div>
+    <div class="pick">
+      <h3 data-i18n="wpickh">What the walkthrough showed</h3>
+      <p data-i18n="wpickp"></p>
+    </div>
+    <details>
+      <summary data-i18n="bdet1">What every engine was asked</summary>
+      <div class="in">
+        <p data-i18n="wbrief"></p>
+        <p data-i18n="wbrief2"></p>
+        <p class="links"><a href="https://models.dav-llc.com/higgs-bakeoff/testc/brief/20261126/testc_walkthrough_brief_v1.txt" target="_blank" rel="noopener" data-i18n="wbriefl">Full brief (text)</a> <a href="https://models.dav-llc.com/higgs-bakeoff/testc/brief/20261126/testc_omni_part1_v1.txt" target="_blank" rel="noopener" data-i18n="wbo1">Omni half 1 (text)</a> <a href="https://models.dav-llc.com/higgs-bakeoff/testc/brief/20261126/testc_omni_part2_v1.txt" target="_blank" rel="noopener" data-i18n="wbo2">Omni half 2 (text)</a></p>
+      </div>
+    </details>
+    <details>
+      <summary data-i18n="wdet2">Judge notes (frame by frame)</summary>
+      <div class="in" id="notesC"></div>
+    </details>
+  </div>
+</section>
+
+<section id="round1">
+  <div class="wrap">
+    <details>
+      <summary data-i18n="r1t">Round 1 · one still, five engines (5-second clips)</summary>
+      <div class="in">
+        <p data-i18n="r1p">Before the director test, each engine animated the same still with the same short prompt. This shows raw motion quality without any directing.</p>
+        <img class="board" loading="lazy" src="https://models.dav-llc.com/higgs-bakeoff/20261124/B/20261124/b_r1_board_v4.jpg" alt="Round 1 bakery board">
+        <p class="links">
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/B/20261124/b_r1_hf_seedance25_720p_v1.mp4" target="_blank" rel="noopener">▶ higgs · $0 trial</a>
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/B/01a20f93-4f63-7a62-b22d-29e4139dc2a6/1-video.mp4" target="_blank" rel="noopener">▶ seedance · $1.87</a>
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/B/01a20f44-1565-71f2-8554-ab32e19195c6/1-15715de9cf48461f9025802f6ead6836.mp4" target="_blank" rel="noopener">▶ Omni · $1.08</a>
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/B/20261124/b_r1_grok_720p_v1.mp4" target="_blank" rel="noopener">▶ Grok · $0.35</a>
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/B/20261124/b_r1_wan22_720p_v1.mp4" target="_blank" rel="noopener">▶ wan · ~$0.10</a>
+        </p>
+        <img class="board" loading="lazy" src="https://models.dav-llc.com/higgs-bakeoff/20261124/A/20261124/a_r1_board_v2.jpg" alt="Round 1 olive oil board">
+        <p class="links">
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/A/20261124/a_r1_hf_seedance25_720p_v1.mp4" target="_blank" rel="noopener">▶ higgs · $0 trial</a>
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/A/20261124/a_r1_grok_720p_v1.mp4" target="_blank" rel="noopener">▶ Grok · $0.35</a>
+          <a href="https://models.dav-llc.com/higgs-bakeoff/20261124/A/20261124/a_r1_wan22_720p_v1.mp4" target="_blank" rel="noopener">▶ wan · ~$0.10</a>
+        </p>
+        <p data-i18n="r1f">Findings: the same model (Seedance 2.5) behaves the same on Higgsfield and on fal. Seedance on Replicate refused the photoreal faces; fal and Higgsfield accepted them. Seedance had the best product physics (the oil drop runs down the glass); Grok matched it on people for $0.35.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-dollar"/></svg><span data-i18n="ct">What a client film costs</span></h2>
+    <p class="lede" data-i18n="cs">Our stack is pay per use. Higgsfield is a subscription paid in credits. Prices below are per 15-second film, as measured in this test.</p>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th data-i18n="th1">Engine</th><th data-i18n="th2">1 take</th><th data-i18n="th3">+2 retakes</th><th data-i18n="th4">Time</th></tr></thead>
+        <tbody>
+          <tr><td><span class="who hf">HF</span><span data-i18n="r_h1">higgs · Ultra monthly</span></td><td class="n">$4.52</td><td class="n">$13.56</td><td data-i18n="t_h">60–75 min queue (trial)</td></tr>
+          <tr><td><span class="who hf">HF</span><span data-i18n="r_h2">higgs · Ultra annual</span></td><td class="n">$1.58</td><td class="n">$4.73</td><td data-i18n="t_h">60–75 min queue (trial)</td></tr>
+          <tr><td><span class="who dav">DAV</span>seedance (fal)</td><td class="n">$6.05</td><td class="n">$18.15</td><td>≤ 8 min</td></tr>
+          <tr><td><span class="who dav">DAV</span>Omni (fal)</td><td class="n">$1.89</td><td class="n">$5.67</td><td>~3 min</td></tr>
+          <tr><td><span class="who dav">DAV</span><span data-i18n="r_g">Grok · shot by shot</span></td><td class="n">$1.33</td><td class="n">~$2</td><td data-i18n="t_g">~20 min incl. edit</td></tr>
+          <tr><td><span class="who dav">DAV</span><span data-i18n="r_w">wan · shot by shot</span></td><td class="n">~$0.50</td><td class="n">~$1</td><td data-i18n="t_w">~2 min per shot*</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="boxes">
+      <div class="box">
+        <h3 data-i18n="b1h">Higgsfield subscription</h3>
+        <p data-i18n="b1p">Ultra: $129 a month, or $540 a year, for 3,000 credits a month. Seedance 2.5 at 720p uses 7 credits per second, so a 15 s film is 105 credits. Unlimited generation exists only in the trial.</p>
+      </div>
+      <div class="box">
+        <h3 data-i18n="b2h">Break-even vs pay per use</h3>
+        <p><span class="big">68</span> <span data-i18n="b2a">films/month (monthly plan vs Omni)</span></p>
+        <p><span class="big">24</span> <span data-i18n="b2b">films/month (annual plan vs Omni)</span></p>
+        <p data-i18n="b2c">Below that, our pay-per-use stack is cheaper.</p>
+      </div>
+      <div class="box">
+        <h3 data-i18n="b3h">Margin at €200 per film</h3>
+        <p data-i18n="b3p">AI generation is under 10% of the price in every case above, under 3% with Omni or Grok. The real cost is the director's time: writing the brief, judging every frame, retakes, the edit.</p>
+      </div>
+      <div class="box">
+        <h3 data-i18n="b4h">Speed</h3>
+        <p data-i18n="b4p">During the trial every Higgsfield job waited 55–85 minutes in a shared free queue. Paid credits get priority; we have not measured that speed. Our stack: 2–20 minutes per film.</p>
+      </div>
+    </div>
+    <p class="hint" style="display:block;margin-top:.6rem" data-i18n="star">* wan hung for 25 minutes three times in one night on Replicate, then ran in 2 minutes again.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <details>
+      <summary><span class="st"><svg class="ic" aria-hidden="true"><use href="#i-tasks"/></svg><span data-i18n="ht">How we tested</span></span></summary>
+      <div class="in">
+        <ul>
+          <li data-i18n="h1i">Same brief, word for word, for every engine. No engine got a prompt fixed for it after we saw its result.</li>
+          <li data-i18n="h2i">Same reference image for every engine (a still made once with GPT Image).</li>
+          <li data-i18n="h3i">“higgs” = Seedance 2.5 on Higgsfield. “seedance” = the same model on fal, pay per use. Omni = Google Gemini Omni Flash 1.2 on fal.</li>
+          <li data-i18n="h4i">Grok and wan cannot direct a multi-shot film in one pass. There, Claude acted as director: shot plan, one still per shot, hand cut.</li>
+          <li data-i18n="h5i">Every clip judged frame by frame: hands, faces, wardrobe across cuts, label text, physics, hidden jumps, loudness. Verdicts in quotes are the producer's own.</li>
+          <li data-i18n="h6i">Prices are what each run actually cost (Higgsfield at list credit price, since the trial was free). All clips 720p, vertical 9:16.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="next">
+      <h3 data-i18n="nh">Coming next</h3>
+      <p data-i18n="np">Test C · property walkthrough, the same way: one brief, every engine. This page is updated as results come in.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span data-i18n="ft">Bake-off by</span> <a class="clink cflink">digitalAIventures</a> · <span data-i18n="upd">Updated 25 Nov 2026</span></p>
+</footer>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">☀️</span></button>
+
+<div class="dialog-overlay" id="cd">
+  <div class="dialog-box">
+    <h4 data-i18n="ch">Get in touch</h4>
+    <a class="dialog-option dialog-bot" href="https://t.me/Juanitto_assist_bot" target="_blank" rel="noopener">🤖 AI Assist 24/7</a>
+    <a class="dialog-option dialog-tg" href="https://t.me/JuanittoCalvares" target="_blank" rel="noopener">✈ Personal</a>
+    <a class="dialog-option dialog-mail" href="mailto:digitalAIventures.LLC@gmail.com">✉ Email</a>
+    <button class="dialog-close" id="cdClose" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<script>
+var R2="https://models.dav-llc.com/higgs-bakeoff/";
+var P=R2+"page/posters/20261125/";
+var B=[
+ {who:"hf",name:"higgs",eng:"Seedance 2.5 · Higgsfield · one pass",rank:"#1",src:R2+"20261124/B/R2/20261124/b_r2_hf_dir_v1.mp4",poster:P+"b_higgs.jpg",
+  cost:{en:"$0 trial · ~$4.52 list",es:"$0 prueba · ~$4,52 tarifa",de:"$0 Test · ~$4,52 Liste"},time:{en:"~73 min",es:"~73 min",de:"~73 Min."},
+  v:{en:"Still the best, even though the street opening is too static.",es:"Sigue siendo el mejor, aunque la calle del inicio es demasiado estática.",de:"Immer noch das beste, auch wenn die Straße am Anfang zu statisch ist."},
+  n:{en:"5 shots: street wide (3 s, static), sandal insert, oven with the girl walking in, action cut into the lift, cheek-to-cheek close. Faces and clothes hold across cuts. The flour pile on the doorstep came from our brief.",es:"5 planos: calle general (3 s, estática), detalle de la sandalia, horno con la niña entrando, corte en acción al levantarla, primer plano mejilla con mejilla. Caras y ropa se mantienen entre cortes. El montón de harina en la puerta venía de nuestro guion.",de:"5 Einstellungen: Straße totale (3 s, statisch), Sandalen-Detail, Ofen mit dem Mädchen, Schnitt in der Bewegung zum Hochheben, Wange-an-Wange-Nahaufnahme. Gesichter und Kleidung bleiben über die Schnitte gleich. Der Mehlhaufen vor der Tür kam aus unserem Briefing."}},
+ {who:"dav",name:"seedance",eng:"Seedance 2.5 · fal · one pass",rank:"#3",src:R2+"20261124/B/01a20fd0-f749-72a1-8231-502dcb6c5faa/1-video.mp4",poster:P+"b_seedance.jpg",
+  cost:{en:"$6.05",es:"$6,05",de:"$6,05"},time:{en:"≤ 8 min",es:"≤ 8 min",de:"≤ 8 Min."},
+  v:{en:"A bit better than Grok, but Grok is good enough at a fraction of the price.",es:"Un poco mejor que Grok, pero Grok es suficiente por una fracción del precio.",de:"Etwas besser als Grok, aber Grok reicht für einen Bruchteil des Preises."},
+  n:{en:"Same model as higgs, same brief: 4 shots with a 5.4 s static opener and a pile of flour in the street. Continuity perfect (one render).",es:"Mismo modelo que higgs, mismo guion: 4 planos con una apertura estática de 5,4 s y un montón de harina en la calle. Continuidad perfecta (un solo render).",de:"Gleiches Modell wie higgs, gleiches Briefing: 4 Einstellungen mit 5,4 s statischer Eröffnung und einem Mehlhaufen auf der Straße. Kontinuität perfekt (ein Render)."}},
+ {who:"dav",name:"Omni",eng:"Gemini Omni Flash 1.2 · fal · one pass",rank:"#2",src:R2+"20261124/B/01a21011-d644-7f12-a233-a40e22491b89/1-04a2d442b9d548f79a589cf71b016694.mp4",poster:P+"b_omni.jpg",
+  cost:{en:"$1.89",es:"$1,89",de:"$1,89"},time:{en:"~3 min",es:"~3 min",de:"~3 Min."},
+  v:{en:"Very good, all natural. The step on a bit of flour is a smarter reading. Odd sudden turn at the end.",es:"Muy bueno, todo natural. El paso sobre un poco de harina es una lectura más inteligente. Un giro brusco raro al final.",de:"Sehr gut, alles natürlich. Der Schritt auf etwas Mehl ist klüger gelöst. Seltsame plötzliche Drehung am Ende."},
+  n:{en:"4 shots with a moving street opener; richest set dressing. Faults: film-edge text “KODAK PORTRA” in the first 2 s (it took the film stock in the brief literally), a jump at 12.5 s where the couple swap sides, quiet sound.",es:"4 planos con una apertura de calle en movimiento; la ambientación más rica. Fallos: texto de borde de película “KODAK PORTRA” en los 2 primeros segundos (tomó literalmente el tipo de película del guion), un salto a los 12,5 s donde la pareja cambia de lado, sonido bajo.",de:"4 Einstellungen mit bewegter Straßeneröffnung; die reichste Ausstattung. Fehler: Filmrand-Text „KODAK PORTRA“ in den ersten 2 s (es nahm den Filmtyp im Briefing wörtlich), ein Sprung bei 12,5 s, bei dem das Paar die Seiten tauscht, leiser Ton."}},
+ {who:"dav",name:"Grok",eng:"Grok Imagine · Claude directs · 5 shots",rank:"#4",src:R2+"20261124/B/R2/20261124/b_r2_grok_cut_v1.mp4",poster:P+"b_grok.jpg",
+  cost:{en:"$1.33",es:"$1,33",de:"$1,33"},time:{en:"~20 min",es:"~20 min",de:"~20 Min."},
+  v:{en:"Good director work and much cheaper. The bread in the oven is fine.",es:"Buen trabajo de dirección y mucho más barato. El pan en el horno está bien.",de:"Gute Regiearbeit und viel günstiger. Das Brot im Ofen ist in Ordnung."},
+  n:{en:"Most camera variety: dolly, footprints in the flour, quarter circle around the lift. Seams between shots: two different sandals, the apron comes and goes, the background changes in the last shot.",es:"La mayor variedad de cámara: travelling, huellas en la harina, cuarto de giro alrededor del abrazo. Costuras entre planos: dos sandalias distintas, el delantal aparece y desaparece, el fondo cambia en el último plano.",de:"Die meiste Kameravielfalt: Fahrt, Fußspuren im Mehl, Viertelkreis um das Hochheben. Nähte zwischen den Einstellungen: zwei verschiedene Sandalen, die Schürze kommt und geht, der Hintergrund ändert sich in der letzten Einstellung."}},
+ {who:"dav",name:"wan",eng:"Wan 2.2 · Claude directs · 5 shots",rank:"best",src:R2+"20261124/B/R2wan/20261125/b_r2_wan_cut_v1.mp4",poster:P+"b_wan.jpg",
+  cost:{en:"~$0.50",es:"~$0,50",de:"~$0,50"},time:{en:"~2 min / shot",es:"~2 min / plano",de:"~2 Min. / Einst."},
+  v:{en:"Some flaws and a bit fragmented, but surprisingly good considering the price.",es:"Algunos fallos y un poco fragmentado, pero sorprendentemente bueno para lo que cuesta.",de:"Ein paar Fehler und etwas zerstückelt, aber überraschend gut für den Preis."},
+  n:{en:"Same five stills as Grok; wan has no sound, so it carries the Grok cut's soundtrack. Faults: the loaf comes back out of the oven (cut at 3 s), white socks instead of sandals in the last shot.",es:"Las mismas cinco imágenes que Grok; wan no genera sonido, así que lleva la banda sonora del montaje de Grok. Fallos: la hogaza vuelve a salir del horno (cortado a los 3 s), calcetines blancos en vez de sandalias en el último plano.",de:"Dieselben fünf Standbilder wie Grok; wan erzeugt keinen Ton, daher läuft der Ton des Grok-Schnitts darunter. Fehler: Der Laib kommt wieder aus dem Ofen (bei 3 s geschnitten), weiße Socken statt Sandalen in der letzten Einstellung."}}
+];
+var A=[
+ {who:"hf",name:"higgs",eng:"Seedance 2.5 · Higgsfield · one pass",rank:"#1",src:R2+"20261124/A/R2/20261125/a_r2_hf_dir_v1.mp4",poster:P+"a_higgs.jpg",
+  cost:{en:"$0 trial · ~$3.01 list",es:"$0 prueba · ~$3,01 tarifa",de:"$0 Test · ~$3,01 Liste"},time:{en:"~75 min",es:"~75 min",de:"~75 Min."},
+  v:{en:"Very good. The olive trees in the first shot are too aligned and identical.",es:"Muy bueno. Los olivos del primer plano están demasiado alineados e idénticos.",de:"Sehr gut. Die Olivenbäume in der ersten Einstellung stehen zu gleichmäßig und identisch."},
+  n:{en:"4 shots: grove, olive macro, pour, hero bottle with a light sweep and a slow arc. Label text exact. The olive shot barely moves; quiet sound.",es:"4 planos: olivar, macro de aceituna, vertido, botella protagonista con barrido de luz y arco lento. Texto de la etiqueta exacto. El plano de la aceituna apenas se mueve; sonido bajo.",de:"4 Einstellungen: Hain, Oliven-Makro, Ausgießen, Heldenflasche mit Lichtschweif und langsamem Bogen. Etikettentext exakt. Die Oliven-Einstellung bewegt sich kaum; leiser Ton."}},
+ {who:"dav",name:"seedance",eng:"Seedance 2.5 · fal · one pass",rank:"#3",src:R2+"20261124/A/01a21085-35eb-7ce0-9000-c86a41d80e49/1-video.mp4",poster:P+"a_seedance.jpg",
+  cost:{en:"$4.94",es:"$4,94",de:"$4,94"},time:{en:"~6 min",es:"~6 min",de:"~6 Min."},
+  v:{en:"Quite good but very expensive. The orchard at the start is too aligned, the same trees, to be real.",es:"Bastante bueno pero muy caro. El olivar del inicio está demasiado alineado, los mismos árboles, para ser real.",de:"Ziemlich gut, aber sehr teuer. Der Olivenhain am Anfang ist zu gleichmäßig, dieselben Bäume, um echt zu wirken."},
+  n:{en:"Same model as higgs, same brief and images: 4 shots, grove with rows of identical trees (like higgs), olive macro with dew, pour from two angles, hero bottle with a slow push. Label exact. Very little camera movement; quiet sound. Same model on Replicate is about half the price for subjects without faces.",es:"Mismo modelo que higgs, mismo guion e imágenes: 4 planos, olivar con filas de árboles idénticos (como higgs), macro de aceituna con rocío, vertido desde dos ángulos, botella final con un acercamiento lento. Etiqueta exacta. Muy poco movimiento de cámara; sonido bajo. El mismo modelo en Replicate cuesta la mitad para temas sin caras.",de:"Gleiches Modell wie higgs, gleiches Briefing und gleiche Bilder: 4 Einstellungen, Hain mit Reihen identischer Bäume (wie higgs), Oliven-Makro mit Tau, Ausgießen aus zwei Winkeln, Heldenflasche mit langsamer Heranfahrt. Etikett exakt. Sehr wenig Kamerabewegung; leiser Ton. Dasselbe Modell kostet auf Replicate etwa die Hälfte für Motive ohne Gesichter."}},
+ {who:"dav",name:"Omni",eng:"Gemini Omni Flash 1.2 · fal · one pass",rank:"#2",src:R2+"20261124/A/01a21037-2133-7043-b436-b808fb429933/1-930c1bffd06147e8a658a84185125062.mp4",poster:P+"a_omni.jpg",
+  cost:{en:"$1.25",es:"$1,25",de:"$1,25"},time:{en:"~3 min",es:"~3 min",de:"~3 Min."},
+  v:{en:"Quite good, the pouring is faulty. A good base to refine at this price.",es:"Bastante bueno, el vertido falla. Una buena base para afinar a este precio.",de:"Ziemlich gut, das Ausgießen ist fehlerhaft. Eine gute Basis zum Verfeinern bei diesem Preis."},
+  n:{en:"5 shots: a natural grove with irregular old trees, the dew drop actually falls, two pour angles, hero bottle. Label exact on the hero. Weak light sweep; quiet sound.",es:"5 planos: un olivar natural con árboles viejos irregulares, la gota de rocío cae de verdad, dos ángulos del vertido, botella protagonista. Etiqueta exacta en el plano final. Barrido de luz débil; sonido bajo.",de:"5 Einstellungen: ein natürlicher Hain mit unregelmäßigen alten Bäumen, der Tautropfen fällt wirklich, zwei Ausgieß-Winkel, Heldenflasche. Etikett exakt am Ende. Schwacher Lichtschweif; leiser Ton."}},
+ {who:"dav",name:"Grok",eng:"Grok Imagine · Claude directs · 4 shots",rank:"#4",src:R2+"20261124/A/R2grok/20261125/a_r2_grok_cut_v1.mp4",poster:P+"a_grok.jpg",
+  cost:{en:"$0.81",es:"$0,81",de:"$0,81"},time:{en:"~15 min",es:"~15 min",de:"~15 Min."},
+  v:{en:"Very OK.",es:"Muy correcto.",de:"Völlig okay."},
+  n:{en:"Grove, falling dew drop, a hand pouring into the clay dish, a push-in on the bottle with a warm light band across the label. Label exact at the end; it wobbles on the tilted bottle while pouring. The only version with mastered sound.",es:"Olivar, gota de rocío que cae, una mano vertiendo en el cuenco de barro, acercamiento a la botella con una franja de luz cálida sobre la etiqueta. Etiqueta exacta al final; tiembla en la botella inclinada al verter. La única versión con sonido masterizado.",de:"Hain, fallender Tautropfen, eine Hand gießt in die Tonschale, Heranfahrt an die Flasche mit warmem Lichtband über dem Etikett. Etikett am Ende exakt; auf der geneigten Flasche wackelt es beim Gießen. Die einzige Version mit gemastertem Ton."}},
+ {who:"dav",name:"wan",eng:"Wan 2.2 Turbo · fal · Claude directs · 4 shots",rank:"best",src:R2+"20261124/A/R2wanfal/20261125/a_r2_wan_cut_v1.mp4",poster:P+"a_wan.jpg",
+  cost:{en:"~$0.40",es:"~$0,40",de:"~$0,40"},time:{en:"~1 min / shot",es:"~1 min / plano",de:"~1 Min. / Einst."},
+  v:{en:"Good quality, and the cheapest. Worth considering.",es:"Buena calidad, y el más barato. Vale la pena tenerlo en cuenta.",de:"Gute Qualität und am günstigsten. Eine Überlegung wert."},
+  n:{en:"Same four stills and beats as Grok; wan has no sound, so it carries the Grok cut's soundtrack. Grove drift, the dew drop falls, steady pour, hero bottle. The tilted label wobbles while pouring; small softening of the label text on the hero. Made on fal after Replicate's wan route failed five times in one night.",es:"Las mismas cuatro imágenes y momentos que Grok; wan no genera sonido, así que lleva la banda sonora del montaje de Grok. Deriva sobre el olivar, la gota de rocío cae, vertido estable, botella final. La etiqueta inclinada tiembla al verter; el texto de la etiqueta final se suaviza un poco. Hecho en fal después de que la ruta de wan en Replicate fallara cinco veces en una noche.",de:"Dieselben vier Standbilder und Momente wie Grok; wan erzeugt keinen Ton, daher läuft der Ton des Grok-Schnitts darunter. Fahrt über den Hain, der Tautropfen fällt, ruhiges Ausgießen, Heldenflasche. Das geneigte Etikett wackelt beim Gießen; der Etikettentext am Ende wird etwas weich. Auf fal erstellt, nachdem die wan-Route auf Replicate in einer Nacht fünfmal ausgefallen war."}}
+];
+var C=[{"who": "hf", "name": "higgs", "eng": "Seedance 2.5 · Higgsfield · one pass · 8 photos", "rank": "", "wide": true, "vby": "j", "src": "https://models.dav-llc.com/higgs-bakeoff/testc/out/20261126/testc_h_higgs_web.mp4", "poster": "https://models.dav-llc.com/higgs-bakeoff/page/posters/20261126/c_higgs.jpg", "cost": {"en": "$0 trial · ~$9.03 list", "es": "$0 prueba · ~$9,03 tarifa", "de": "$0 Test · ~$9,03 Liste"}, "time": {"en": "~90 min", "es": "~90 min", "de": "~90 Min."}, "v": {"en": "Faithful in every room, but the camera barely walks.", "es": "Fiel en cada habitación, pero la cámara apenas camina.", "de": "In jedem Raum originalgetreu, aber die Kamera geht kaum."}, "n": {"en": "8 shots in route order, hard cuts within half a second of the brief. Every room matches its photo, nothing invented inside. Gentle push-ins only, closer to an animated slideshow than a walk. The terrace shot stays at the door and adds grey curtains. Very quiet sound as delivered.", "es": "8 planos en el orden del recorrido, cortes a menos de medio segundo de lo pedido. Cada habitación coincide con su foto, nada inventado dentro. Solo acercamientos suaves, más cerca de una presentación animada que de un paseo. El plano de la terraza se queda en la puerta y añade cortinas grises. Sonido muy bajo tal como se entrega.", "de": "8 Einstellungen in Rundgang-Reihenfolge, Schnitte weniger als eine halbe Sekunde neben dem Briefing. Jeder Raum passt zu seinem Foto, nichts erfunden. Nur sanfte Heranfahrten, eher eine animierte Diashow als ein Gang. Die Terrassen-Einstellung bleibt an der Tür und fügt graue Vorhänge hinzu. Sehr leiser Ton wie geliefert."}}, {"who": "dav", "name": "seedance", "eng": "Seedance 2.5 · Replicate · one pass · 8 photos", "rank": "", "wide": true, "vby": "j", "src": "https://models.dav-llc.com/higgs-bakeoff/testc/out/20261126/testc_a_seedance_web.mp4", "poster": "https://models.dav-llc.com/higgs-bakeoff/page/posters/20261126/c_seedance.jpg", "cost": {"en": "$6.94", "es": "$6,94", "de": "$6,94"}, "time": {"en": "~8 min", "es": "~8 min", "de": "~8 Min."}, "v": {"en": "The same film as higgs, and it does step out onto the terrace.", "es": "La misma película que higgs, y sí sale a la terraza.", "de": "Derselbe Film wie higgs, und er geht wirklich auf die Terrasse hinaus."}, "n": {"en": "Same model, brief and photos as higgs: the same eight shots, compositions and moves, cuts within 0.4 s of the higgs version. Nothing invented. The one clear difference: the last shot walks out past the table to the parapet. The first run was interrupted on Replicate's side; the identical second run took about 8 minutes.", "es": "Mismo modelo, guion y fotos que higgs: los mismos ocho planos, encuadres y movimientos, cortes a menos de 0,4 s de la versión de higgs. Nada inventado. La única diferencia clara: el último plano sale pasando la mesa hasta el pretil. La primera ejecución se interrumpió por parte de Replicate; la segunda, idéntica, tardó unos 8 minutos.", "de": "Gleiches Modell, Briefing und Fotos wie higgs: dieselben acht Einstellungen, Bildausschnitte und Bewegungen, Schnitte weniger als 0,4 s neben der higgs-Version. Nichts erfunden. Der eine klare Unterschied: Die letzte Einstellung geht am Tisch vorbei bis zur Brüstung. Der erste Lauf wurde auf Replicates Seite abgebrochen; der identische zweite dauerte etwa 8 Minuten."}}, {"who": "dav", "name": "Omni", "eng": "Gemini Omni Flash 1.2 · fal · two 15 s passes · 8 photos", "rank": "", "wide": true, "vby": "j", "src": "https://models.dav-llc.com/higgs-bakeoff/testc/out/20261126/testc_o_omni_web.mp4", "poster": "https://models.dav-llc.com/higgs-bakeoff/page/posters/20261126/c_omni.jpg", "cost": {"en": "~$2.50 (2 × $1.25 est.)", "es": "~$2,50 (2 × $1,25 est.)", "de": "~$2,50 (2 × $1,25 gesch.)"}, "time": {"en": "~3 min", "es": "~3 min", "de": "~3 Min."}, "v": {"en": "Faithful in every room and it really walks, but it needs two passes.", "es": "Fiel en cada habitación y camina de verdad, pero necesita dos pasadas.", "de": "In jedem Raum originalgetreu und es geht wirklich, braucht aber zwei Durchgänge."}, "n": {"en": "Omni stops at 15 s per video (a first 30 s request was refused, no video), so it got the same brief split in two: shots 1–4 and shots 5–8, run in parallel and joined with a hard cut at 0:15. Every cut lands exactly on the brief's times. Every room matches its photo; it moves more than higgs and seedance, pushes into the kitchen and bathroom and steps out to the parapet. Small extras in the kitchen: a pendant lamp and a deep shelf niche on the right wall. The music restarts at 0:15 because the halves are separate takes; very quiet sound as delivered.", "es": "Omni hace como máximo 15 s por vídeo (una primera petición de 30 s fue rechazada, sin vídeo), así que recibió el mismo guion dividido en dos: planos 1–4 y planos 5–8, generados en paralelo y unidos con un corte seco a los 0:15. Cada corte cae exactamente en los tiempos del guion. Cada habitación coincide con su foto; se mueve más que higgs y seedance, entra en la cocina y el baño y sale hasta el pretil. Pequeños añadidos en la cocina: una lámpara colgante y un nicho de estantes en la pared derecha. La música vuelve a empezar a los 0:15 porque las mitades son tomas separadas; sonido muy bajo tal como se entrega.", "de": "Omni schafft höchstens 15 s pro Video (eine erste 30-s-Anfrage wurde abgelehnt, kein Video), daher bekam es dasselbe Briefing in zwei Hälften: Einstellungen 1–4 und 5–8, parallel erzeugt und bei 0:15 mit hartem Schnitt verbunden. Jeder Schnitt sitzt genau auf den Zeiten des Briefings. Jeder Raum passt zu seinem Foto; es bewegt sich mehr als higgs und seedance, fährt in Küche und Bad hinein und geht bis zur Brüstung hinaus. Kleine Zusätze in der Küche: eine Hängelampe und eine tiefe Regalnische an der rechten Wand. Die Musik beginnt bei 0:15 neu, weil die Hälften getrennte Takes sind; sehr leiser Ton wie geliefert."}}, {"who": "dav", "name": "Grok", "eng": "Grok Imagine · Replicate · one clip per photo, hand cut", "rank": "", "wide": true, "vby": "j", "src": "https://models.dav-llc.com/higgs-bakeoff/testc/out/20261126/testc_c_grok_cut_v1.mp4", "poster": "https://models.dav-llc.com/higgs-bakeoff/page/posters/20261126/c_grok.jpg", "cost": {"en": "$2.24 + $0.06 music", "es": "$2,24 + $0,06 música", "de": "$2,24 + $0,06 Musik"}, "time": {"en": "~3 min + edit", "es": "~3 min + montaje", "de": "~3 Min. + Schnitt"}, "v": {"en": "Cheap and fast, but it invents a courtyard, a dining room and a door.", "es": "Barato y rápido, pero inventa un patio, un comedor y una puerta.", "de": "Günstig und schnell, aber es erfindet einen Innenhof, ein Esszimmer und eine Tür."}, "n": {"en": "One 4 s clip from each photo, cut in route order, so the rooms always come in the right order. Shot 1 walks through the front door into a courtyard and a dining room that do not exist, so it was cut to 1.3 s. The kitchen gains a green door, the living room a dark panel on the wall, and an extra window shows through the arch. Fireplace, bedroom, bathroom and terrace stay faithful. 29.4 s; Grok's own sound replaced by the same music bed.", "es": "Un clip de 4 s por foto, montado en el orden del recorrido, así que las habitaciones siempre llegan en orden. El plano 1 cruza la puerta de entrada hacia un patio y un comedor que no existen, así que se cortó a 1,3 s. La cocina gana una puerta verde, el salón un panel oscuro en la pared, y se ve una ventana de más a través del arco. Chimenea, dormitorio, baño y terraza se mantienen fieles. 29,4 s; el sonido de Grok sustituido por la misma música.", "de": "Ein 4-s-Clip pro Foto, in Rundgang-Reihenfolge geschnitten, deshalb kommen die Räume immer in der richtigen Reihenfolge. Einstellung 1 geht durch die Haustür in einen Innenhof und ein Esszimmer, die es nicht gibt, daher auf 1,3 s gekürzt. Die Küche bekommt eine grüne Tür, das Wohnzimmer eine dunkle Wandplatte, und durch den Bogen ist ein zusätzliches Fenster zu sehen. Kamin, Schlafzimmer, Bad und Terrasse bleiben originalgetreu. 29,4 s; Groks eigener Ton durch dieselbe Musik ersetzt."}}, {"who": "dav", "name": "wan", "eng": "Wan 2.7 · Replicate · 7 hops photo to photo", "rank": "", "wide": true, "vby": "p", "src": "https://models.dav-llc.com/higgs-bakeoff/testc/out/20261126/testc_b_wan_chain_v1.mp4", "poster": "https://models.dav-llc.com/higgs-bakeoff/page/posters/20261126/c_wan.jpg", "cost": {"en": "$2.80 + $0.06 music", "es": "$2,80 + $0,06 música", "de": "$2,80 + $0,06 Musik"}, "time": {"en": "~3 min", "es": "~3 min", "de": "~3 Min."}, "v": {"en": "Interesting because it moves, but faulty.", "es": "Interesante porque se mueve, pero con fallos.", "de": "Interessant, weil er sich bewegt, aber fehlerhaft."}, "n": {"en": "Each hop starts on one photo and must land on the next, and it lands every time. Lane, front door opening, entrance, arch, living room, terrace door: the only version that feels like walking through the house. Then it has to join rooms that are not next to each other and invents the way: an outside door in the kitchen, a doorway onto a pergola, two rooms that do not exist. A walk needs a photo at every doorway on the route. 27.8 s; wan's own sound replaced by one music bed.", "es": "Cada salto parte de una foto y debe llegar a la siguiente, y llega siempre. Calle, la puerta que se abre, entrada, arco, salón, puerta de la terraza: la única versión que se siente como caminar por la casa. Después tiene que unir habitaciones que no están una junto a otra e inventa el camino: una puerta exterior en la cocina, un paso a una pérgola, dos habitaciones que no existen. Un paseo necesita una foto en cada puerta del recorrido. 27,8 s; el sonido de wan sustituido por una música.", "de": "Jeder Übergang startet auf einem Foto und muss auf dem nächsten landen, und er landet jedes Mal. Gasse, die Haustür öffnet sich, Eingang, Bogen, Wohnzimmer, Terrassentür: die einzige Version, die sich wie ein Gang durchs Haus anfühlt. Danach muss er Räume verbinden, die nicht nebeneinander liegen, und erfindet den Weg: eine Außentür in der Küche, ein Durchgang zu einer Pergola, zwei Räume, die es nicht gibt. Ein Rundgang braucht ein Foto an jeder Tür der Route. 27,8 s; wans eigener Ton durch eine Musik ersetzt."}}];
+var IN={"B": [{"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_b_ref.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/B/20261124/b_shared_still_9x16_v1.jpg", "cap": {"en": "Reference · one-pass engines", "es": "Referencia · motores de una pasada", "de": "Referenz · Ein-Durchgang-Engines"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_b_s1.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/B/R2/20261124/b_r2_s1_9x16_v1.jpg", "cap": {"en": "Shot 1 · Grok & wan", "es": "Plano 1 · Grok y wan", "de": "Einstellung 1 · Grok & wan"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_b_s2.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/B/R2/20261124/b_r2_s2_9x16_v1.jpg", "cap": {"en": "Shot 2 · Grok & wan", "es": "Plano 2 · Grok y wan", "de": "Einstellung 2 · Grok & wan"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_b_s3.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/B/R2/20261124/b_r2_s3_9x16_v1.jpg", "cap": {"en": "Shot 3 · Grok & wan", "es": "Plano 3 · Grok y wan", "de": "Einstellung 3 · Grok & wan"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_b_s4.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/B/R2/20261124/b_r2_s4_9x16_v1.jpg", "cap": {"en": "Shot 4 · Grok & wan", "es": "Plano 4 · Grok y wan", "de": "Einstellung 4 · Grok & wan"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_b_s5.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/B/R2/20261124/b_r2_s5_9x16_v1.jpg", "cap": {"en": "Shot 5 · Grok & wan", "es": "Plano 5 · Grok y wan", "de": "Einstellung 5 · Grok & wan"}}], "A": [{"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_a_client.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/A/20261124/a_client_photo_v1.jpg", "k": "t", "cap": {"en": "Client's bottle photo · one-pass", "es": "Foto de la botella del cliente · una pasada", "de": "Flaschenfoto des Kunden · ein Durchgang"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_a_studio.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/A/20261124/a_shared_still_9x16_v1.jpg", "cap": {"en": "Studio still · one-pass + shot 4", "es": "Imagen de estudio · una pasada + plano 4", "de": "Studiobild · ein Durchgang + Einst. 4"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_a_s1.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/A/R2grok/20261125/a_r2_grok_s1_still_9x16_v1.jpg", "cap": {"en": "Shot 1 · Grok & wan", "es": "Plano 1 · Grok y wan", "de": "Einstellung 1 · Grok & wan"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_a_s2.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/A/R2grok/20261125/a_r2_grok_s2_still_9x16_v1.jpg", "cap": {"en": "Shot 2 · Grok & wan", "es": "Plano 2 · Grok y wan", "de": "Einstellung 2 · Grok & wan"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_a_s3.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/20261124/A/R2grok/20261125/a_r2_grok_s3_still_9x16_v2.jpg", "cap": {"en": "Shot 3 · Grok & wan", "es": "Plano 3 · Grok y wan", "de": "Einstellung 3 · Grok & wan"}}], "C": [{"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_plan.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_plan_v1.jpg", "k": "p", "cap": {"en": "Plan · for judging, not sent", "es": "Plano · para juzgar, no enviado", "de": "Grundriss · zum Prüfen, nicht gesendet"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p1.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p1_front.jpg", "k": "w", "cap": {"en": "P1 lane", "es": "P1 calle", "de": "P1 Gasse"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p2.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p2_entrance.jpg", "k": "w", "cap": {"en": "P2 entrance", "es": "P2 entrada", "de": "P2 Eingang"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p3.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p3_living_fireplace_v2.jpg", "k": "w", "cap": {"en": "P3 living room", "es": "P3 salón", "de": "P3 Wohnzimmer"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p4.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p4_living_terrace.jpg", "k": "w", "cap": {"en": "P4 living room", "es": "P4 salón", "de": "P4 Wohnzimmer"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p5.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p5_kitchen.jpg", "k": "w", "cap": {"en": "P5 kitchen", "es": "P5 cocina", "de": "P5 Küche"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p6.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p6_bedroom.jpg", "k": "w", "cap": {"en": "P6 bedroom", "es": "P6 dormitorio", "de": "P6 Schlafzimmer"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p7.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p7_bathroom.jpg", "k": "w", "cap": {"en": "P7 bathroom", "es": "P7 baño", "de": "P7 Bad"}}, {"th": "https://models.dav-llc.com/higgs-bakeoff/page/inputs/20261126/in_c_p8.jpg", "full": "https://models.dav-llc.com/higgs-bakeoff/testc/inputs/20261125/testc_p8_terrace.jpg", "k": "w", "cap": {"en": "P8 terrace", "es": "P8 terraza", "de": "P8 Terrasse"}}]};
+var T={
+en:{badge:"Bake-off · November 2026",h1:"DAV stack <span class=\"vs\">vs</span> Higgsfield",sub:"Same brief, same reference image, five AI video engines. Which one makes a client promo film worth €200, and what does it really cost?",s1l:"Best look",s1v:"higgs",s2l:"Best value",s2v:"Omni · $1.89",s3l:"Best director",s3v:"Grok · $1.33",s4l:"For sketching",s4v:"wan · ~$0.50",s1d:"The most finished film in one pass. Free only in the trial.",s2d:"A good base to refine, and the fastest: about 3 minutes.",s3d:"Shot by shot: the most camera variety, every scene directed exactly. Watch the seams between shots.",s4d:"The cheapest. Rough drafts to try ideas and timing before paying for the final.",snote:"Prices per 15-second ad film.",j1:"Story ad",j2:"Product ad",j3:"Costs",j4:"Method",pickh:"Where it stands",pickp:"Higgsfield gives the most finished look and the best one-pass direction. Our own stack gets close for about $1–2 per film: Omni as the base, Grok shot by shot when a scene must be directed exactly. A Higgsfield subscription only pays off above roughly 24 films a month (annual plan) or 68 (monthly plan). In the property walkthrough the same model made the same film on Higgsfield and on Replicate.",bt:"Story ad · the bakery",bs:"15 seconds. A father bakes at dawn, his daughter runs in, he lifts her up. Every engine got the same brief and the same reference image.",hint:"Swipe sideways for all versions →",bdet1:"What every engine was asked",bbrief:"“A 15-second cinematic film in several shots with hard cuts. Dawn in a white Andalusian mountain village and a small family bakery. The empty cobbled street; a small sandal steps into spilled flour on the doorstep; inside, the father works at the wood-fired oven with his back to us; the girl runs in from the left; he turns and lifts her up, both laughing. Direct it like a film director: an establishing wide, a detail insert, the entrance, camera moves with a reason, a final emotional close. No music, no words.”",bbrief2:"One-pass engines (higgs, Omni, seedance) got this text plus the reference image. For Grok and wan there is no one-pass director: Claude split the same brief into five shots and cut them by hand.",bdet2:"Judge notes (frame by frame)",at:"Product ad · olive oil",as:"10 seconds. Olive grove at dawn, a dew drop, the pour, the hero bottle. The label text must stay exact: “ACEITE DE OLIVA VIRGEN EXTRA / ALPUJARRA”.",adet1:"What every engine was asked",abrief:"“A 10-second premium product film in several shots with hard cuts. Dawn over terraced olive groves on an Andalusian mountainside, mist in the valley. A close detail of a ripe olive with a drop of dew. In a dark studio, oil pours from the bottle into a small clay dish. The hero shot: the bottle on a slate slab, a warm light sweeping across the label while the camera arcs and settles. The bottle and the label text never change.”",adet2:"Judge notes (frame by frame)",r1t:"Round 1 · one still, five engines (5-second clips)",r1p:"Before the director test, each engine animated the same still with the same short prompt. This shows raw motion quality without any directing.",r1f:"Findings: the same model (Seedance 2.5) behaves the same on Higgsfield and on fal. Seedance on Replicate refused the photoreal faces; fal and Higgsfield accepted them. Seedance had the best product physics (the oil drop runs down the glass); Grok matched it on people for $0.35.",ct:"What a client film costs",cs:"Our stack is pay per use. Higgsfield is a subscription paid in credits. Prices below are per 15-second film, as measured in this test.",th1:"Engine",th2:"1 take",th3:"+2 retakes",th4:"Time",r_h1:"higgs · Ultra monthly",r_h2:"higgs · Ultra annual",t_h:"60–75 min queue (trial)",r_g:"Grok · shot by shot",t_g:"~20 min incl. edit",r_w:"wan · shot by shot",t_w:"~2 min per shot*",b1h:"Higgsfield subscription",b1p:"Ultra: $129 a month, or $540 a year, for 3,000 credits a month. Seedance 2.5 at 720p uses 7 credits per second, so a 15 s film is 105 credits. Unlimited generation exists only in the trial.",b2h:"Break-even vs pay per use",b2a:"films/month (monthly plan vs Omni)",b2b:"films/month (annual plan vs Omni)",b2c:"Below that, our pay-per-use stack is cheaper.",b3h:"Margin at €200 per film",b3p:"AI generation is under 10% of the price in every case above, under 3% with Omni or Grok. The real cost is the director's time: writing the brief, judging every frame, retakes, the edit.",b4h:"Speed",b4p:"During the trial every Higgsfield job waited 55–85 minutes in a shared free queue. Paid credits get priority; we have not measured that speed. Our stack: 2–20 minutes per film.",star:"* wan hung for 25 minutes three times in one night on Replicate, then ran in 2 minutes again.",ht:"How we tested",h1i:"Same brief, word for word, for every engine. No engine got a prompt fixed for it after we saw its result. In the walkthrough, Omni got the same words split into two 15-second halves, its maximum length.",h2i:"Same reference image for every engine (a still made once with GPT Image). Walkthrough: the same plan and eight photos for every engine.",h3i:"“higgs” = Seedance 2.5 on Higgsfield. “seedance” = the same model on fal, pay per use. Omni = Google Gemini Omni Flash 1.2 on fal.",h4i:"Grok and wan cannot direct a multi-shot film in one pass. There, Claude acted as director: shot plan, one still per shot, hand cut.",h5i:"Every clip judged frame by frame: hands, faces, wardrobe across cuts, label text, physics, hidden jumps, loudness. Verdicts in quotes are the producer's own.",h6i:"Prices are what each run actually cost (Higgsfield at list credit price, since the trial was free). The two ads: 720p, vertical 9:16. The walkthrough: 720p, horizontal 16:9.",nh:"Coming next",np:"The Higgsfield trial ends on 27 November. This page is updated as new results come in.",ft:"Bake-off by",upd:"Updated 26 Nov 2026",ch:"Get in touch",close:"Close",lCost:"Cost",lTime:"Time",lVer:"Producer's verdict",tDav:"DAV stack",tHf:"Higgsfield",tNew:"NEW",tBest:"BEST PRICE",j5:"Walkthrough",wt:"Property walkthrough · village house",ws:"30 seconds, horizontal 16:9. Eight photos of one house; every engine had to walk the route from the lane to the terrace and invent nothing.",wdet1:"What every engine got",wbrief:"A floor plan and eight listing-style photos of one fictional village house in the Alpujarra, made once with GPT Image (about $0.57) and corrected until every photo matched the plan. One 30-second brief, word for word for all: eight shots in route order (lane, entrance, living room twice, kitchen, bedroom, bathroom, terrace), hard cuts, a steady gimbal at chest height, soft guitar and ambience, no voice-over, no invented doors, windows or rooms, a held ending on the valley.",wbrief2:"One-pass engines (higgs, seedance) got the brief and the eight photos as references. Omni makes at most 15 s per video, so it got the same brief split into two halves (shots 1–4 and 5–8) with the photos, and the two takes were joined with a hard cut. Grok and wan start from a photo cropped to 16:9: Grok one clip per photo, cut in route order; wan one hop from each photo to the next. Both carry the same music bed instead of their own sound.",wbriefl:"Full brief (text)",wdet2:"Judge notes (frame by frame)",wpickh:"What the walkthrough showed",wpickp:"Same model, same brief, same photos: Higgsfield and plain Seedance 2.5 on Replicate made the same film, shot for shot. On this test Higgsfield added no visible layer of its own; the difference was price and waiting time. For a property, an invented room is the worst fault: the one-pass Seedance runs invented nothing, while Grok and wan invented rooms as soon as the camera moved past what a photo shows. Omni, in two 15-second halves (its limit), also kept to the house and moved the most of the faithful versions; it added only a lamp and a shelf niche in the kitchen.",lJudge:"Judge's note",wbo1:"Omni half 1 (text)",wbo2:"Omni half 2 (text)",inh:"Inputs",inb:"One-pass engines got the reference image with the brief. For Grok and wan, Claude split the same brief into five shots and made one still per shot. Tap any image to open it full size.",ina:"One-pass engines got the client's bottle photo and a studio still with the brief. Grok and wan got one still per shot; shot 4 reused the studio still. Tap any image to open it full size.",inc:"Every engine got the same eight photos (Grok and wan as 16:9 crops). The plan was not sent to any engine: the photos were made from it, and the results are judged against it. Tap any image to open it full size."},
+es:{badge:"Comparativa · noviembre 2026",h1:"Stack DAV <span class=\"vs\">vs</span> Higgsfield",sub:"Mismo guion, misma imagen de referencia, cinco motores de vídeo con IA. ¿Cuál hace un vídeo promocional que valga 200 € para un cliente, y cuánto cuesta de verdad?",s1l:"Mejor imagen",s1v:"higgs",s2l:"Mejor relación",s2v:"Omni · $1,89",s3l:"Mejor dirección",s3v:"Grok · $1,33",s4l:"Para bocetos",s4v:"wan · ~$0,50",s1d:"La película más acabada en una sola pasada. Gratis solo en la prueba.",s2d:"Una buena base para afinar, y el más rápido: unos 3 minutos.",s3d:"Plano a plano: la mayor variedad de cámara, cada escena dirigida con exactitud. Ojo a las costuras entre planos.",s4d:"El más barato. Borradores para probar ideas y ritmo antes de pagar el definitivo.",snote:"Precios por anuncio de 15 segundos.",j1:"Historia",j2:"Producto",j3:"Costes",j4:"Método",pickh:"Dónde estamos",pickp:"Higgsfield da el acabado más pulido y la mejor dirección de una sola pasada. Nuestro stack se acerca por unos 1–2 $ por vídeo: Omni como base y Grok plano a plano cuando una escena necesita dirección exacta. Una suscripción a Higgsfield solo compensa a partir de unos 24 vídeos al mes (plan anual) o 68 (plan mensual). En el recorrido por una vivienda el mismo modelo hizo la misma película en Higgsfield y en Replicate.",bt:"Anuncio con historia · la panadería",bs:"15 segundos. Un padre hornea al amanecer, su hija entra corriendo, él la levanta. Todos los motores recibieron el mismo guion y la misma imagen de referencia.",hint:"Desliza a los lados para ver todas las versiones →",bdet1:"Lo que se pidió a cada motor",bbrief:"“Una película de 15 segundos en varios planos con cortes secos. Amanecer en un pueblo blanco de la Alpujarra y una pequeña panadería familiar. La calle empedrada vacía; una sandalia pisa harina derramada en el umbral; dentro, el padre trabaja junto al horno de leña de espaldas; la niña entra corriendo desde la izquierda; él se gira y la levanta, los dos riendo. Dirígelo como un director de cine: plano general de situación, un detalle, la entrada, movimientos de cámara con motivo, un primer plano final emotivo. Sin música, sin palabras.”",bbrief2:"Los motores de una sola pasada (higgs, Omni, seedance) recibieron este texto y la imagen de referencia. Grok y wan no dirigen en una pasada: Claude dividió el mismo guion en cinco planos y los montó a mano.",bdet2:"Notas del juez (fotograma a fotograma)",at:"Anuncio de producto · aceite de oliva",as:"10 segundos. Olivar al amanecer, una gota de rocío, el vertido, la botella protagonista. El texto de la etiqueta debe quedar exacto: “ACEITE DE OLIVA VIRGEN EXTRA / ALPUJARRA”.",adet1:"Lo que se pidió a cada motor",abrief:"“Una película de producto premium de 10 segundos en varios planos con cortes secos. Amanecer sobre olivares en bancales en una ladera andaluza, niebla en el valle. Un detalle de una aceituna madura con una gota de rocío. En un estudio oscuro, el aceite cae de la botella a un pequeño cuenco de barro. Plano final: la botella sobre una losa de pizarra, una luz cálida recorre la etiqueta mientras la cámara gira y se detiene. La botella y el texto de la etiqueta nunca cambian.”",adet2:"Notas del juez (fotograma a fotograma)",r1t:"Ronda 1 · una imagen, cinco motores (clips de 5 segundos)",r1p:"Antes de la prueba de dirección, cada motor animó la misma imagen con el mismo prompt corto. Muestra la calidad de movimiento sin ninguna dirección.",r1f:"Conclusiones: el mismo modelo (Seedance 2.5) se comporta igual en Higgsfield y en fal. Seedance en Replicate rechazó las caras fotorrealistas; fal y Higgsfield las aceptaron. Seedance tuvo la mejor física de producto (la gota de aceite resbala por el cristal); Grok la igualó con personas por 0,35 $.",ct:"Lo que cuesta un vídeo para un cliente",cs:"Nuestro stack es pago por uso. Higgsfield es una suscripción que se paga en créditos. Los precios son por vídeo de 15 segundos, medidos en esta prueba.",th1:"Motor",th2:"1 toma",th3:"+2 repeticiones",th4:"Tiempo",r_h1:"higgs · Ultra mensual",r_h2:"higgs · Ultra anual",t_h:"60–75 min de cola (prueba)",r_g:"Grok · plano a plano",t_g:"~20 min con montaje",r_w:"wan · plano a plano",t_w:"~2 min por plano*",b1h:"Suscripción a Higgsfield",b1p:"Ultra: 129 $ al mes, o 540 $ al año, por 3.000 créditos al mes. Seedance 2.5 a 720p gasta 7 créditos por segundo, así que un vídeo de 15 s son 105 créditos. La generación ilimitada solo existe en la prueba.",b2h:"Punto de equilibrio frente a pago por uso",b2a:"vídeos/mes (plan mensual frente a Omni)",b2b:"vídeos/mes (plan anual frente a Omni)",b2c:"Por debajo de eso, nuestro stack de pago por uso es más barato.",b3h:"Margen a 200 € por vídeo",b3p:"La generación con IA es menos del 10 % del precio en todos los casos, menos del 3 % con Omni o Grok. El coste real es el tiempo del director: escribir el guion, revisar cada fotograma, repetir tomas, montar.",b4h:"Velocidad",b4p:"Durante la prueba, cada trabajo de Higgsfield esperó 55–85 minutos en una cola gratuita compartida. Los créditos de pago tienen prioridad; esa velocidad no la hemos medido. Nuestro stack: 2–20 minutos por vídeo.",star:"* wan se colgó 25 minutos tres veces en una noche en Replicate y luego volvió a tardar 2 minutos.",ht:"Cómo lo probamos",h1i:"El mismo guion, palabra por palabra, para todos los motores. A ningún motor se le corrigió el prompt después de ver su resultado. En el recorrido, Omni recibió las mismas palabras divididas en dos mitades de 15 segundos, su duración máxima.",h2i:"La misma imagen de referencia para todos (una imagen hecha una vez con GPT Image). Recorrido: el mismo plano y las mismas ocho fotos para todos los motores.",h3i:"“higgs” = Seedance 2.5 en Higgsfield. “seedance” = el mismo modelo en fal, pago por uso. Omni = Google Gemini Omni Flash 1.2 en fal.",h4i:"Grok y wan no pueden dirigir un vídeo de varios planos en una pasada. Ahí Claude hizo de director: plan de planos, una imagen por plano, montaje a mano.",h5i:"Cada clip revisado fotograma a fotograma: manos, caras, vestuario entre cortes, texto de la etiqueta, física, saltos ocultos, volumen. Los veredictos son del propio productor.",h6i:"Los precios son lo que costó de verdad cada ejecución (Higgsfield a precio de tarifa por crédito, ya que la prueba era gratis). Los dos anuncios: 720p, vertical 9:16. El recorrido: 720p, horizontal 16:9.",nh:"Próximamente",np:"La prueba de Higgsfield termina el 27 de noviembre. Esta página se actualiza a medida que llegan nuevos resultados.",ft:"Comparativa de",upd:"Actualizado 26 nov 2026",ch:"Contacto",close:"Cerrar",lCost:"Coste",lTime:"Tiempo",lVer:"Veredicto del productor",tDav:"Stack DAV",tHf:"Higgsfield",tNew:"NUEVO",tBest:"MEJOR PRECIO",j5:"Recorrido",wt:"Recorrido por una vivienda · casa de pueblo",ws:"30 segundos, horizontal 16:9. Ocho fotos de una casa; cada motor tenía que recorrer el camino desde la calle hasta la terraza sin inventar nada.",wdet1:"Lo que recibió cada motor",wbrief:"Un plano y ocho fotos estilo anuncio inmobiliario de una casa de pueblo ficticia en la Alpujarra, hechas una vez con GPT Image (unos 0,57 $) y corregidas hasta que cada foto coincidía con el plano. Un guion de 30 segundos, palabra por palabra para todos: ocho planos en el orden del recorrido (calle, entrada, salón dos veces, cocina, dormitorio, baño, terraza), cortes secos, cámara estable en gimbal a la altura del pecho, guitarra suave y ambiente, sin voz en off, sin puertas, ventanas ni habitaciones inventadas, un final sostenido sobre el valle.",wbrief2:"Los motores de una sola pasada (higgs, seedance) recibieron el guion y las ocho fotos como referencias. Omni hace como máximo 15 s por vídeo, así que recibió el mismo guion dividido en dos mitades (planos 1–4 y 5–8) con las fotos, y las dos tomas se unieron con un corte seco. Grok y wan parten de una foto recortada a 16:9: Grok un clip por foto, montado en el orden del recorrido; wan un salto de cada foto a la siguiente. Los dos llevan la misma música en lugar de su propio sonido.",wbriefl:"Guion completo (texto, en inglés)",wdet2:"Notas del juez (fotograma a fotograma)",wpickh:"Lo que mostró el recorrido",wpickp:"Mismo modelo, mismo guion, mismas fotos: Higgsfield y Seedance 2.5 directamente en Replicate hicieron la misma película, plano a plano. En esta prueba Higgsfield no añadió ninguna capa propia visible; la diferencia fue el precio y la espera. En una vivienda, una habitación inventada es el peor fallo: las versiones de Seedance en una pasada no inventaron nada, mientras que Grok y wan inventaron habitaciones en cuanto la cámara pasaba más allá de lo que muestra una foto. Omni, en dos mitades de 15 segundos (su límite), también respetó la casa y fue la versión fiel que más se mueve; solo añadió una lámpara y un nicho de estantes en la cocina.",lJudge:"Nota del juez",wbo1:"Omni mitad 1 (texto)",wbo2:"Omni mitad 2 (texto)",inh:"Entradas",inb:"Los motores de una sola pasada recibieron la imagen de referencia con el guion. Para Grok y wan, Claude dividió el mismo guion en cinco planos e hizo una imagen por plano. Toca una imagen para verla a tamaño completo.",ina:"Los motores de una sola pasada recibieron la foto de la botella del cliente y una imagen de estudio con el guion. Grok y wan recibieron una imagen por plano; el plano 4 reutilizó la imagen de estudio. Toca una imagen para verla a tamaño completo.",inc:"Todos los motores recibieron las mismas ocho fotos (Grok y wan recortadas a 16:9). El plano no se envió a ningún motor: las fotos se hicieron a partir de él y los resultados se juzgan contra él. Toca una imagen para verla a tamaño completo."},
+de:{badge:"Vergleichstest · November 2026",h1:"DAV-Stack <span class=\"vs\">vs</span> Higgsfield",sub:"Gleiches Briefing, gleiches Referenzbild, fünf KI-Video-Engines. Welche liefert einen Werbefilm, der einem Kunden 200 € wert ist, und was kostet er wirklich?",s1l:"Bester Look",s1v:"higgs",s2l:"Bester Wert",s2v:"Omni · $1,89",s3l:"Beste Regie",s3v:"Grok · $1,33",s4l:"Zum Skizzieren",s4v:"wan · ~$0,50",s1d:"Der fertigste Film in einem Durchgang. Kostenlos nur im Test.",s2d:"Eine gute Basis zum Verfeinern und am schnellsten: etwa 3 Minuten.",s3d:"Einstellung für Einstellung: die meiste Kameravielfalt, jede Szene genau inszeniert. Auf die Nähte zwischen den Einstellungen achten.",s4d:"Am günstigsten. Rohentwürfe, um Ideen und Timing zu testen, bevor man das Finale bezahlt.",snote:"Preise pro 15-Sekunden-Spot.",j1:"Story",j2:"Produkt",j3:"Kosten",j4:"Methode",pickh:"Zwischenstand",pickp:"Higgsfield liefert den fertigsten Look und die beste Regie in einem Durchgang. Unser eigener Stack kommt für etwa 1–2 $ pro Film nahe heran: Omni als Basis, Grok Einstellung für Einstellung, wenn eine Szene genau inszeniert werden muss. Ein Higgsfield-Abo lohnt sich erst ab etwa 24 Filmen im Monat (Jahresplan) oder 68 (Monatsplan). Beim Immobilien-Rundgang machte dasselbe Modell auf Higgsfield und auf Replicate denselben Film.",bt:"Story-Spot · die Bäckerei",bs:"15 Sekunden. Ein Vater backt im Morgengrauen, seine Tochter kommt hereingelaufen, er hebt sie hoch. Jede Engine bekam dasselbe Briefing und dasselbe Referenzbild.",hint:"Seitlich wischen für alle Versionen →",bdet1:"Was jede Engine bekam",bbrief:"„Ein 15-Sekunden-Kinofilm in mehreren Einstellungen mit harten Schnitten. Morgengrauen in einem weißen andalusischen Bergdorf und eine kleine Familienbäckerei. Die leere Pflasterstraße; eine kleine Sandale tritt auf der Türschwelle in verschüttetes Mehl; drinnen arbeitet der Vater mit dem Rücken zu uns am Holzofen; das Mädchen läuft von links herein; er dreht sich um und hebt sie hoch, beide lachen. Inszeniere es wie ein Filmregisseur: Totale, Detail, der Auftritt, Kamerabewegungen mit Grund, eine emotionale Nahaufnahme am Ende. Keine Musik, keine Worte.“",bbrief2:"Engines mit einem Durchgang (higgs, Omni, seedance) bekamen diesen Text und das Referenzbild. Grok und wan können nicht in einem Durchgang inszenieren: Claude teilte dasselbe Briefing in fünf Einstellungen und schnitt sie von Hand.",bdet2:"Notizen des Prüfers (Bild für Bild)",at:"Produkt-Spot · Olivenöl",as:"10 Sekunden. Olivenhain im Morgengrauen, ein Tautropfen, das Ausgießen, die Heldenflasche. Der Etikettentext muss exakt bleiben: „ACEITE DE OLIVA VIRGEN EXTRA / ALPUJARRA“.",adet1:"Was jede Engine bekam",abrief:"„Ein 10-sekündiger Premium-Produktfilm in mehreren Einstellungen mit harten Schnitten. Morgengrauen über terrassierten Olivenhainen an einem andalusischen Berghang, Nebel im Tal. Ein Detail einer reifen Olive mit einem Tautropfen. In einem dunklen Studio fließt Öl aus der Flasche in eine kleine Tonschale. Die Heldeneinstellung: die Flasche auf einer Schieferplatte, warmes Licht streicht über das Etikett, während die Kamera einen Bogen fährt und zur Ruhe kommt. Flasche und Etikettentext ändern sich nie.“",adet2:"Notizen des Prüfers (Bild für Bild)",r1t:"Runde 1 · ein Standbild, fünf Engines (5-Sekunden-Clips)",r1p:"Vor dem Regietest animierte jede Engine dasselbe Standbild mit demselben kurzen Prompt. Das zeigt die reine Bewegungsqualität ohne Regie.",r1f:"Ergebnisse: Dasselbe Modell (Seedance 2.5) verhält sich auf Higgsfield und fal gleich. Seedance auf Replicate lehnte die fotorealistischen Gesichter ab; fal und Higgsfield nahmen sie an. Seedance hatte die beste Produktphysik (der Öltropfen läuft am Glas herunter); Grok erreichte das bei Menschen für 0,35 $.",ct:"Was ein Kundenfilm kostet",cs:"Unser Stack wird pro Nutzung bezahlt. Higgsfield ist ein Abo, bezahlt in Credits. Preise pro 15-Sekunden-Film, wie in diesem Test gemessen.",th1:"Engine",th2:"1 Take",th3:"+2 Wiederholungen",th4:"Zeit",r_h1:"higgs · Ultra monatlich",r_h2:"higgs · Ultra jährlich",t_h:"60–75 Min. Warteschlange (Test)",r_g:"Grok · Einstellung für Einstellung",t_g:"~20 Min. inkl. Schnitt",r_w:"wan · Einstellung für Einstellung",t_w:"~2 Min. pro Einstellung*",b1h:"Higgsfield-Abo",b1p:"Ultra: 129 $ im Monat oder 540 $ im Jahr für 3.000 Credits pro Monat. Seedance 2.5 in 720p braucht 7 Credits pro Sekunde, ein 15-s-Film also 105 Credits. Unbegrenztes Generieren gibt es nur im Test.",b2h:"Break-even gegenüber Bezahlung pro Nutzung",b2a:"Filme/Monat (Monatsplan vs. Omni)",b2b:"Filme/Monat (Jahresplan vs. Omni)",b2c:"Darunter ist unser Stack mit Bezahlung pro Nutzung günstiger.",b3h:"Marge bei 200 € pro Film",b3p:"Die KI-Generierung macht in jedem Fall oben weniger als 10 % des Preises aus, mit Omni oder Grok unter 3 %. Die eigentlichen Kosten sind die Zeit des Regisseurs: Briefing schreiben, jedes Bild prüfen, Wiederholungen, Schnitt.",b4h:"Tempo",b4p:"Während des Tests wartete jeder Higgsfield-Auftrag 55–85 Minuten in einer geteilten kostenlosen Warteschlange. Bezahlte Credits haben Vorrang; dieses Tempo haben wir nicht gemessen. Unser Stack: 2–20 Minuten pro Film.",star:"* wan hing auf Replicate in einer Nacht dreimal 25 Minuten fest und lief danach wieder in 2 Minuten.",ht:"So haben wir getestet",h1i:"Dasselbe Briefing, Wort für Wort, für jede Engine. Keine Engine bekam einen nachgebesserten Prompt, nachdem wir ihr Ergebnis gesehen hatten. Beim Rundgang bekam Omni dieselben Worte in zwei 15-Sekunden-Hälften, seiner Maximallänge.",h2i:"Dasselbe Referenzbild für jede Engine (einmal mit GPT Image erstellt). Rundgang: derselbe Grundriss und dieselben acht Fotos für jede Engine.",h3i:"„higgs“ = Seedance 2.5 auf Higgsfield. „seedance“ = dasselbe Modell auf fal, Bezahlung pro Nutzung. Omni = Google Gemini Omni Flash 1.2 auf fal.",h4i:"Grok und wan können keinen Film mit mehreren Einstellungen in einem Durchgang inszenieren. Dort führte Claude Regie: Einstellungsplan, ein Standbild pro Einstellung, Handschnitt.",h5i:"Jeder Clip Bild für Bild geprüft: Hände, Gesichter, Kleidung über Schnitte, Etikettentext, Physik, versteckte Sprünge, Lautstärke. Die Urteile stammen vom Produzenten selbst.",h6i:"Preise sind die tatsächlichen Kosten jedes Laufs (Higgsfield zum Listenpreis pro Credit, da der Test kostenlos war). Die zwei Spots: 720p, hochkant 9:16. Der Rundgang: 720p, quer 16:9.",nh:"Als Nächstes",np:"Der Higgsfield-Test endet am 27. November. Diese Seite wird aktualisiert, sobald neue Ergebnisse vorliegen.",ft:"Vergleichstest von",upd:"Aktualisiert 26. Nov. 2026",ch:"Kontakt",close:"Schließen",lCost:"Kosten",lTime:"Zeit",lVer:"Urteil des Produzenten",tDav:"DAV-Stack",tHf:"Higgsfield",tNew:"NEU",tBest:"BESTER PREIS",j5:"Rundgang",wt:"Immobilien-Rundgang · Dorfhaus",ws:"30 Sekunden, quer 16:9. Acht Fotos eines Hauses; jede Engine musste den Weg von der Gasse bis zur Terrasse gehen und durfte nichts erfinden.",wdet1:"Was jede Engine bekam",wbrief:"Ein Grundriss und acht Fotos im Stil eines Immobilienangebots von einem erfundenen Dorfhaus in der Alpujarra, einmal mit GPT Image erstellt (etwa 0,57 $) und korrigiert, bis jedes Foto zum Grundriss passte. Ein 30-Sekunden-Briefing, Wort für Wort für alle: acht Einstellungen in der Reihenfolge des Rundgangs (Gasse, Eingang, zweimal Wohnzimmer, Küche, Schlafzimmer, Bad, Terrasse), harte Schnitte, ruhige Gimbal-Kamera in Brusthöhe, leise Gitarre und Atmo, kein Sprecher, keine erfundenen Türen, Fenster oder Räume, ein gehaltenes Ende über dem Tal.",wbrief2:"Engines mit einem Durchgang (higgs, seedance) bekamen das Briefing und die acht Fotos als Referenzen. Omni schafft höchstens 15 s pro Video, daher bekam es dasselbe Briefing in zwei Hälften (Einstellungen 1–4 und 5–8) mit den Fotos, und die zwei Takes wurden mit hartem Schnitt verbunden. Grok und wan starten von einem auf 16:9 zugeschnittenen Foto: Grok ein Clip pro Foto, in Rundgang-Reihenfolge geschnitten; wan ein Übergang von jedem Foto zum nächsten. Beide tragen dieselbe Musik statt ihres eigenen Tons.",wbriefl:"Vollständiges Briefing (Text, Englisch)",wdet2:"Notizen des Prüfers (Bild für Bild)",wpickh:"Was der Rundgang zeigte",wpickp:"Gleiches Modell, gleiches Briefing, gleiche Fotos: Higgsfield und Seedance 2.5 direkt auf Replicate machten denselben Film, Einstellung für Einstellung. In diesem Test fügte Higgsfield keine sichtbare eigene Schicht hinzu; der Unterschied waren Preis und Wartezeit. Bei einer Immobilie ist ein erfundener Raum der schlimmste Fehler: Die Seedance-Läufe in einem Durchgang erfanden nichts, Grok und wan erfanden Räume, sobald die Kamera über das hinausging, was ein Foto zeigt. Omni, in zwei 15-Sekunden-Hälften (sein Limit), blieb ebenfalls beim Haus und bewegte sich von den originalgetreuen Versionen am meisten; es fügte nur eine Lampe und eine Regalnische in der Küche hinzu.",lJudge:"Notiz des Prüfers",wbo1:"Omni Hälfte 1 (Text)",wbo2:"Omni Hälfte 2 (Text)",inh:"Eingaben",inb:"Engines mit einem Durchgang bekamen das Referenzbild mit dem Briefing. Für Grok und wan teilte Claude dasselbe Briefing in fünf Einstellungen und machte ein Standbild pro Einstellung. Tippe auf ein Bild, um es in voller Größe zu öffnen.",ina:"Engines mit einem Durchgang bekamen das Flaschenfoto des Kunden und ein Studiobild mit dem Briefing. Grok und wan bekamen ein Standbild pro Einstellung; Einstellung 4 nutzte wieder das Studiobild. Tippe auf ein Bild, um es in voller Größe zu öffnen.",inc:"Jede Engine bekam dieselben acht Fotos (Grok und wan als 16:9-Zuschnitte). Der Grundriss ging an keine Engine: Die Fotos wurden danach erstellt, und die Ergebnisse werden daran geprüft. Tippe auf ein Bild, um es in voller Größe zu öffnen."}
+};
+var LANG="en";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function card(d){
+  var t=T[LANG];
+  var who=d.who==="hf"?'<span class="tag hf">'+t.tHf+'</span>':'<span class="tag dav">'+t.tDav+'</span>';
+  var rk=!d.rank?'':d.rank==="new"?'<span class="tag new">'+t.tNew+'</span>':(d.rank==="best"?'<span class="tag new">'+t.tBest+'</span>':'<span class="tag rank">'+d.rank+'</span>');
+  return '<article class="card"><div class="vid'+(d.wide?' w':'')+'"><video controls playsinline preload="none" poster="'+d.poster+'" src="'+d.src+'"></video><div class="tags">'+who+rk+'</div></div>'+
+    '<div class="info"><h3>'+esc(d.name)+'</h3><div class="eng">'+esc(d.eng)+'</div>'+
+    '<div class="meta"><span>'+t.lCost+' <b>'+esc(d.cost[LANG])+'</b></span><span>'+t.lTime+' <b>'+esc(d.time[LANG])+'</b></span></div>'+
+    '<div class="verdict'+(d.vby==="j"?' j':'')+'"><small>'+(d.vby==="j"?t.lJudge:t.lVer)+'</small>“'+esc(d.v[LANG])+'”</div></div></article>';
+}
+function inp(d){return '<a class="inp'+(d.k?' '+d.k:'')+'" href="'+d.full+'" target="_blank" rel="noopener"><img loading="lazy" src="'+d.th+'" alt="'+esc(d.cap[LANG])+'"><span>'+esc(d.cap[LANG])+'</span></a>';}
+function notes(list){return "<ul>"+list.map(function(d){return "<li><b>"+esc(d.name)+"</b>: "+esc(d.n[LANG])+"</li>";}).join("")+"</ul>";}
+function render(){
+  document.getElementById("inB").innerHTML=IN.B.map(inp).join("");
+  document.getElementById("inA").innerHTML=IN.A.map(inp).join("");
+  document.getElementById("inC").innerHTML=IN.C.map(inp).join("");
+  document.getElementById("rowB").innerHTML=B.map(card).join("");
+  document.getElementById("rowA").innerHTML=A.map(card).join("");
+  document.getElementById("rowC").innerHTML=C.map(card).join("");
+  document.getElementById("notesB").innerHTML=notes(B);
+  document.getElementById("notesA").innerHTML=notes(A);
+  document.getElementById("notesC").innerHTML=notes(C);
+  document.querySelectorAll("video").forEach(function(v){v.addEventListener("play",function(){document.querySelectorAll("video").forEach(function(o){if(o!==v)o.pause();});});});
+}
+function setLang(l){
+  if(!T[l])l="en";LANG=l;
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(T[l][k]!==undefined)el.innerHTML=T[l][k];});
+  document.querySelectorAll(".lang-bar .lb[data-l]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===l);});
+  try{localStorage.setItem("lang",l);}catch(e){}
+  render();
+}
+document.querySelectorAll(".lang-bar .lb[data-l]").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-l"));});});
+document.getElementById("themeToggle").addEventListener("click",function(){
+  var h=document.documentElement,n=(h.getAttribute("data-theme")==="dark")?"light":"dark";
+  h.setAttribute("data-theme",n);document.getElementById("themeIcon").textContent=n==="dark"?"☀️":"🌙";
+  try{localStorage.setItem("theme",n);}catch(e){}
+});
+document.getElementById("themeIcon").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
+document.querySelectorAll(".cflink").forEach(function(a){a.addEventListener("click",function(){document.getElementById("cd").classList.add("open");});});
+document.getElementById("cd").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});
+document.getElementById("cdClose").addEventListener("click",function(){document.getElementById("cd").classList.remove("open");});
+(function(){
+  var q=(new URLSearchParams(location.search)).get("lang"),s=null;
+  try{s=localStorage.getItem("lang");}catch(e){}
+  var nav=(navigator.language||"en").slice(0,2).toLowerCase();
+  setLang(q||s||(T[nav]?nav:"en"));
+})();
+</script>
+</body>
+</html>

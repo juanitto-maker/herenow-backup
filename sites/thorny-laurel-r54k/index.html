@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Episode Timeline Checker v2</title>
+<title>Episode Timeline Checker v3.6</title>
 <style>
-  :root { --bg:#0b0b0d; --fg:rgba(255,255,255,0.92); --accent:#e8543a; --panel:#16161a; }
-  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f4f4f5; --fg:#1a1a1a; --panel:#ffffff; } }
+  :root { --bg:#0b0b0d; --fg:rgba(255,255,255,0.92); --mut:rgba(160,160,168,0.95); --accent:#e8543a; --panel:#16161a; --line:rgba(128,128,128,0.3); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f4f4f5; --fg:#1a1a1a; --panel:#ffffff; --mut:#666; } }
   * { box-sizing: border-box; }
   html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; min-height:100%; }
-  .wrap { max-width:480px; margin:0 auto; padding:16px; }
+  .wrap { max-width:480px; margin:0 auto; padding:16px 16px 40px; }
   h1 { font-size:1.1rem; font-weight:600; margin:8px 0 4px; }
-  p.sub { color:rgba(128,128,128,0.9); font-size:0.85rem; margin:0 0 16px; }
+  p.sub { color:var(--mut); font-size:0.85rem; margin:0 0 16px; }
   .videowrap { position:relative; width:100%; min-height:200px; border-radius:10px; overflow:hidden; background:#000; }
   video { width:100%; max-width:100%; border-radius:10px; background:#000; display:block; }
   .loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#000; color:rgba(255,255,255,0.92); transition:opacity 0.25s ease; z-index:2; }
@@ -20,22 +20,98 @@
   .loading-label { font-size:0.85rem; color:rgba(255,255,255,0.6); }
   .barTrack { width:70%; height:6px; border-radius:4px; background:rgba(255,255,255,0.15); overflow:hidden; }
   .barFill { height:100%; width:0%; background:var(--accent); transition:width 0.15s linear; }
-  .timecode-bar { display:flex; align-items:center; justify-content:space-between; background:var(--panel); border-radius:10px; padding:12px 16px; margin-top:10px; gap:10px; }
-  .tc { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:1.6rem; font-weight:700; letter-spacing:0.5px; }
+  .timecode-bar { display:flex; align-items:center; justify-content:space-between; background:var(--panel); border-radius:10px; padding:12px 14px; margin-top:10px; gap:8px; }
+  .tc { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:1.6rem; font-weight:700; letter-spacing:0.5px; flex:1 1 auto; }
   .tc .frac { font-size:1rem; opacity:0.7; }
-  button { background:var(--accent); color:white; border:none; border-radius:8px; padding:10px 16px; font-size:0.95rem; font-weight:600; -webkit-tap-highlight-color:transparent; }
+  button { background:var(--accent); color:white; border:none; border-radius:8px; padding:10px 16px; font-size:0.95rem; font-weight:600; -webkit-tap-highlight-color:transparent; font-family:inherit; }
   button:disabled { opacity:0.4; }
   button:active { opacity:0.8; }
-  .copied { font-size:0.8rem; color:var(--accent); text-align:right; height:1em; margin-top:4px; }
+  button.ghost { background:var(--panel); color:var(--fg); border:1px solid var(--line); }
+  .copied { font-size:0.8rem; color:var(--accent); text-align:right; min-height:1em; margin-top:4px; }
   .controls { display:flex; gap:6px; margin-top:8px; }
-  .controls button.secondary { background:var(--panel); color:var(--fg); border:1px solid rgba(128,128,128,0.3); flex:1 1 0; padding:10px 2px; font-size:0.78rem; border-radius:8px; }
+  .controls button.secondary { background:var(--panel); color:var(--fg); border:1px solid var(--line); flex:1 1 0; padding:10px 2px; font-size:0.78rem; border-radius:8px; }
   .frame-row { margin-top:8px; }
   .frame-row .frame-btn { width:100%; background:var(--panel); color:var(--fg); border:1px solid rgba(232,84,58,0.5); padding:10px 2px; font-size:0.85rem; border-radius:8px; }
-  .hint { font-size:0.8rem; color:rgba(128,128,128,0.9); margin-top:14px; line-height:1.4; }
-  .filelabel { font-size:0.8rem; color:rgba(128,128,128,0.8); margin-top:4px; word-break:break-all; }
+  .hint { font-size:0.8rem; color:var(--mut); margin-top:14px; line-height:1.4; }
+  .filelabel { font-size:0.8rem; color:var(--mut); margin-top:4px; word-break:break-all; }
+  /* marks */
+  .marks { margin-top:16px; background:var(--panel); border-radius:10px; padding:12px; }
+  .marks-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .marks-head h2 { font-size:0.95rem; margin:0; font-weight:600; }
+  .marks-head .count { color:var(--mut); font-weight:400; }
+  .marks-actions { display:flex; gap:8px; margin-top:10px; }
+  .marks-actions button { flex:1 1 0; padding:11px 6px; }
+  .empty { color:var(--mut); font-size:0.85rem; margin:10px 0 2px; }
+  .mark { border-top:1px solid var(--line); padding:10px 0 8px; }
+  .mark:first-of-type { border-top:none; }
+  .mrow { display:flex; align-items:center; gap:8px; }
+  .mtime { font-family:"SF Mono",Menlo,Consolas,monospace; font-weight:700; font-size:1.05rem; background:transparent; color:var(--accent); border:1px solid rgba(232,84,58,0.5); padding:6px 10px; }
+  .mrow .grow { flex:1 1 auto; }
+  .mdel { background:transparent; color:var(--mut); border:1px solid var(--line); padding:6px 12px; font-size:1rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .tag { background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:0.8rem; font-weight:500; }
+  .tag.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .note { width:100%; margin-top:8px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font-size:0.9rem; font-family:inherit; }
+  .note:focus { outline:none; border-color:var(--accent); }
+  .noterow { display:flex; gap:8px; margin-top:8px; align-items:stretch; }
+  .noterow .note { margin-top:0; flex:1 1 auto; }
+  .ok { padding:0 16px; font-size:1.2rem; line-height:1; }
+  .quick { display:none; background:var(--panel); border:1px solid rgba(232,84,58,0.6); border-radius:10px; padding:12px; margin-top:8px; }
+  .quick.open { display:block; }
+  .quick .qhead { display:flex; align-items:center; justify-content:space-between; font-size:0.9rem; }
+  .quick .qhead b { font-family:"SF Mono",Menlo,Consolas,monospace; color:var(--accent); font-size:1.05rem; }
+  .quick .qhint { color:var(--mut); font-size:0.78rem; margin-top:8px; }
+  .nudges { display:flex; gap:6px; margin-top:8px; }
+  .nudges button { flex:1 1 0; padding:8px 2px; font-size:0.78rem; background:var(--bg); color:var(--fg); border:1px solid var(--line); }
+  .leadrow { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:10px; font-size:0.8rem; color:var(--mut); }
+  .leadrow .tag { padding:5px 10px; }
+  .fsbtn { position:absolute; top:10px; right:10px; z-index:3; background:rgba(0,0,0,0.55); color:#fff; border:1px solid rgba(255,255,255,0.35); padding:7px 10px; font-size:0.8rem; }
+  .fab, .fstc, .fsx { display:none; }
+  /* full screen: the whole player box, so Mark and the mark box float over the video */
+  .videowrap:fullscreen, .videowrap:-webkit-full-screen { width:100vw; height:100vh; border-radius:0; display:flex; align-items:center; justify-content:center; }
+  .videowrap:fullscreen video, .videowrap:-webkit-full-screen video { width:100%; height:100%; object-fit:contain; border-radius:0; }
+  .videowrap:fullscreen .fsbtn, .videowrap:-webkit-full-screen .fsbtn { display:none; }
+  .videowrap:fullscreen .fab, .videowrap:-webkit-full-screen .fab { display:block; position:absolute; right:16px; bottom:96px; z-index:4; border-radius:999px; padding:14px 22px; font-size:1.05rem; box-shadow:0 4px 18px rgba(0,0,0,0.5); opacity:0.92; }
+  .videowrap:fullscreen .fstc, .videowrap:-webkit-full-screen .fstc { display:block; position:absolute; left:12px; top:12px; z-index:4; font-family:"SF Mono",Menlo,Consolas,monospace; font-weight:700; color:#fff; background:rgba(0,0,0,0.45); padding:5px 9px; border-radius:8px; font-size:0.95rem; }
+  .videowrap:fullscreen .fsx, .videowrap:-webkit-full-screen .fsx { display:block; position:absolute; right:12px; top:12px; z-index:4; background:rgba(0,0,0,0.45); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:6px 12px; }
+  .videowrap.qopen .fab { display:none !important; }
+  .videowrap .quick { position:absolute; left:8px; right:8px; bottom:84px; z-index:5; margin:0; background:rgba(20,20,24,0.72); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; border-color:rgba(232,84,58,0.7); }
+  .videowrap .quick .tag { color:#fff; border-color:rgba(255,255,255,0.35); }
+  .videowrap .quick .tag.on { color:#fff; border-color:var(--accent); }
+  .videowrap .quick .note { background:rgba(0,0,0,0.45); color:#fff; }
+  .videowrap .quick .qhint { display:none; }
+  .videowrap .quick .nudges button { background:rgba(0,0,0,0.4); color:#fff; border-color:rgba(255,255,255,0.3); }
+  .tag.more { border-style:dashed; }
+  .allpanel { display:none; margin-top:8px; }
+  .allpanel.open { display:block; }
+  /* the rest of your tags: one thin row that scrolls sideways */
+  .strip { display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px 0; -webkit-mask-image:linear-gradient(to right,#000 82%,transparent); mask-image:linear-gradient(to right,#000 82%,transparent); }
+  .strip::-webkit-scrollbar { display:none; }
+  .strip.end { -webkit-mask-image:none; mask-image:none; }
+  .strip .tag { flex:0 0 auto; padding:5px 11px; }
+  .strip .none { color:var(--mut); font-size:0.78rem; padding:6px 0; white-space:normal; }
+  .restore { margin-top:8px; width:100%; padding:10px 6px; font-size:0.85rem; }
+  .tag .x { margin-left:6px; opacity:0.7; }
+  .newtag { display:flex; gap:8px; margin-top:8px; }
+  .newtag .note { margin-top:0; flex:1 1 auto; }
+  .mtags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .mtags .tag { pointer-events:none; }
+  .medit { background:transparent; color:var(--fg); border:1px solid var(--line); padding:6px 12px; font-size:0.85rem; }
+  /* full screen + keyboard: the box jumps to the top so you see what you type */
+  .videowrap .quick.kb { top:8px; bottom:auto; max-height:52vh; overflow:auto; }
+  /* when the phone tells us where the keyboard is: sit just above it instead */
+  .videowrap .quick.kb.kbb { top:auto; }
+  /* sheet (own confirm, never the browser's) */
+  .sheet-back { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:flex-end; justify-content:center; z-index:20; }
+  .sheet-back.open { display:flex; }
+  .sheet { width:100%; max-width:480px; background:var(--panel); border-radius:14px 14px 0 0; padding:18px 16px 22px; }
+  .sheet p { margin:0 0 14px; font-size:0.95rem; line-height:1.4; }
+  .sheet .row { display:flex; gap:10px; }
+  .sheet .row button { flex:1 1 0; padding:12px; }
+  .sheet textarea { width:100%; height:180px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:10px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:0.8rem; margin-bottom:12px; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0e105d3195f435e8604d69624ef01b1"}'></script><!-- End Cloudflare Web Analytics --><meta property="og:title" content="Episode Timeline Checker" />
-<meta property="og:description" content="A tool for precise video frame navigation and timestamp extraction for episode analysis." />
+<meta property="og:description" content="A web tool for marking and timestamping specific moments in video files for easy review and sharing." />
 <meta property="og:url" content="https://thorny-laurel-r54k.here.now/" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://here.now/og/thorny-laurel-r54k.jpg" />
@@ -46,9 +122,13 @@
 <body>
 <div class="wrap">
   <h1>Episode Timeline Checker</h1>
-  <p class="sub">Loads fully first, then scrubs smoothly — no mid-scrub buffering.</p>
+  <p class="sub">Loads fully first, then scrubs smoothly. Mark every problem, then copy them all at once.</p>
   <div class="videowrap">
-    <video id="v" controls playsinline webkit-playsinline preload="auto"></video>
+    <video id="v" controls controlsList="nofullscreen" playsinline webkit-playsinline preload="auto"></video>
+    <button class="fsbtn" id="fsBtn" onclick="goFull()" disabled data-gated>⛶ Full screen</button>
+    <div class="fstc" id="fsTc">0:00.00</div>
+    <button class="fsx" onclick="exitFull()">✕</button>
+    <button class="fab" id="fabMark" onclick="addMark()">Mark</button>
     <div class="loading" id="loadingOverlay">
       <div class="spinner-pct" id="pct">0%</div>
       <div class="barTrack"><div class="barFill" id="barFill"></div></div>
@@ -58,9 +138,21 @@
   <div class="filelabel" id="fileLabel"></div>
   <div class="timecode-bar">
     <div class="tc" id="tc">0:00<span class="frac">.00</span></div>
-    <button onclick="copyTC()" id="copyBtn" disabled>Copy timestamp</button>
+    <button class="ghost" onclick="copyTC()" id="copyBtn" disabled>Copy</button>
+    <button onclick="addMark()" id="markBtn" disabled>Mark</button>
   </div>
   <div class="copied" id="copiedMsg"></div>
+  <div class="quick" id="quick">
+    <div class="qhead"><span>Mark <b id="qTime">0:00.00</b> · video paused</span></div>
+    <div class="tags" id="qTags"></div>
+    <div class="allpanel" id="allPanel">
+      <div class="strip" id="allTags"></div>
+      <div class="newtag"><input class="note" id="newTag" type="text" enterkeyhint="done" maxlength="24" placeholder="new tag, one or two words"><button class="ok" onclick="addTag()" aria-label="Add tag">+</button></div>
+    </div>
+    <div class="nudges"><button onclick="moveMark(-0.5)">−0.5 s</button><button onclick="moveMark(-1/FPS)">◀ 1 frame</button><button onclick="moveMark(1/FPS)">1 frame ▶</button><button onclick="moveMark(0.5)">+0.5 s</button></div>
+    <div class="noterow"><input class="note" id="qNote" type="text" enterkeyhint="done" placeholder="a few words (optional)"><button class="ok" id="qOk" aria-label="Done, resume video" onclick="quickDone()">↵</button></div>
+    <div class="qhint" id="qHint">The mark is set a moment before your tap (setting below the list). Move it with the frame buttons if needed. ↵ saves; the video stays paused until you tap play.</div>
+  </div>
   <div class="frame-row"><button class="secondary frame-btn" onclick="step(-1)" disabled data-gated>« step back 1 frame</button></div>
   <div class="controls">
     <button class="secondary" onclick="nudge(-10)" disabled data-gated>-10s</button>
@@ -79,11 +171,42 @@
     <button class="secondary" onclick="nudge(0.5)" disabled data-gated>+0.5s</button>
   </div>
   <div class="frame-row"><button class="secondary frame-btn" onclick="step(1)" disabled data-gated>step forward 1 frame »</button></div>
-  <p class="hint">Tap play, scrub the bar, or use the frame/±0.5s buttons to land exactly on the problem frame. The big number updates live. Tap "Copy timestamp" then paste it in chat, e.g. <em>"at 1:14.29 the hat is wrong."</em></p>
+
+  <div class="marks" id="marksPanel">
+    <div class="marks-head"><h2>Marks <span class="count" id="markCount"></span></h2></div>
+    <div id="markList"></div>
+    <div class="leadrow" id="leadRow"></div>
+    <div class="marks-actions">
+      <button onclick="copyAll()" id="copyAllBtn" disabled>Copy all</button>
+      <button class="ghost" onclick="askClear()" id="clearBtn" disabled>Clear list</button>
+    </div>
+  </div>
+
+  <p class="hint">Find a problem, tap <b>Mark</b>: the video pauses and a small box opens right under it. Tap a tag: two rows hold your latest and most used tags; <b>all ▾</b> opens one thin row with the rest (swipe it sideways) and a box to add your own short tag, like "back". Add a few words if you like, then tap <b>↵</b>: the mark is saved, the keyboard closes and the video stays paused until you tap play. Because reactions take a moment, Mark sets the time a little before your tap (0.8 s by default, change it under the list) and shows you that frame; the frame buttons in the box move the mark exactly. Marking within half a second of an existing mark opens that mark. In <b>⛶ Full screen</b>, Mark floats over the video and the box appears over it, see-through, sits just above the keyboard while you type, and goes away after ↵. Every time the page opens, the list starts empty; if you lost marks by mistake, <b>↺ Bring back</b> restores the ones from last time. When done, tap <b>Copy all</b> and paste once in chat. Tap a time to jump back to it.</p>
 </div>
+
+<div class="sheet-back" id="sheetBack" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
 <script>
-  // v2 (rr-s23): full preload into a blob before playback. Video comes from ?src=<url>.
+  // v3.6 (2026-11-26): full screen + keyboard: the box sits just above the keyboard (visualViewport); if the phone does not report the keyboard, it falls back to the top. v3.5 (2026-11-26): the list starts empty every time the page opens (↺ Bring back restores last time's marks); the box shows at most two rows of tags (latest 3 used, then most used) ending with 'all ▾'; 'all' opens one thin sideways-scrolling row with only the other tags + the new-tag box; no tag shown twice; the rows keep their order while the box is open. v3.4 (2026-11-26): tags = your recent ones first + 'all ▾' list inside the box (own list, add your own short tags, kept on the phone); list rows show chosen tags + ✎; in full screen the box moves to the top while typing. v3.3: Mark sets the time LEAD s (default 0.8) before the tap and shows that frame; frame/0.5 s buttons move a mark; ⛶ full screen of the whole player box with floating Mark and see-through mark box. v3.2: ↵ keeps the video paused; no play while the mark box is open; a mark within 0.5 s of another opens it. v3.1: quick editor under Mark (tags, note, ↵ = done), ↵ on list notes. v3: v2 preload + marks list (tags, note, jump, delete), Copy all, kept per video in localStorage.
   const VIDEO_URL = new URLSearchParams(location.search).get('src') || "__VIDEO_URL__";
+  const NAME = decodeURIComponent(VIDEO_URL.split('/').pop().split('?')[0]);
+  const KEY = 'tl3:' + VIDEO_URL.split('?')[0];
+  const BUILTIN = ['back','drift','jump','shake','flicker','blur','melt','colour'];
+  function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  let CUSTOM=lsGet('tl3:custom',[]), USE=lsGet('tl3:use',{});
+  Object.keys(USE).forEach(k=>{if(typeof USE[k]==='number')USE[k]={n:1,t:USE[k]};});
+  function allTags(){const out=[];CUSTOM.concat(BUILTIN).forEach(t=>{if(out.indexOf(t)<0)out.push(t);});return out;}
+  function used(g){USE[g]={n:((USE[g]&&USE[g].n)||0)+1,t:Date.now()};lsSet('tl3:use',USE);}
+  /* order for the two rows: the 3 tags used last, then the most used, then the rest in list order */
+  function ranked(){const all=allTags();
+    const recent=all.filter(t=>USE[t]).sort((a,b)=>USE[b].t-USE[a].t).slice(0,3);
+    const rest=all.filter(t=>recent.indexOf(t)<0).sort((a,b)=>(((USE[b]||{}).n)||0)-(((USE[a]||{}).n)||0)||all.indexOf(a)-all.indexOf(b));
+    return recent.concat(rest);}
+  let SHOWN=[];
   const tcEl = document.getElementById('tc');
   const video = document.getElementById('v');
   const overlay = document.getElementById('loadingOverlay');
@@ -91,16 +214,119 @@
   const barFill = document.getElementById('barFill');
   const loadingLabel = document.getElementById('loadingLabel');
   const FPS = 24;
-  document.getElementById('fileLabel').textContent = decodeURIComponent(VIDEO_URL.split('/').pop().split('?')[0]) + '  ·  tool v2 (preload)';
-  function fmt(t){const m=Math.floor(t/60);const s=t-m*60;const w=Math.floor(s);const f=Math.round((s-w)*100);return m+':'+String(w).padStart(2,'0')+'.'+String(f).padStart(2,'0');}
-  function update(){const t=video.currentTime;const m=Math.floor(t/60);const s=t-m*60;const w=Math.floor(s);const f=Math.round((s-w)*100);tcEl.innerHTML=m+':'+String(w).padStart(2,'0')+'<span class="frac">.'+String(f).padStart(2,'0')+'</span>';}
+  let marks = [];
+  const LEADS = [0, 0.5, 0.8, 1.0, 1.5];
+  let LEAD = 0.8; try { const v = parseFloat(localStorage.getItem('tl3:lead')); if (!isNaN(v)) LEAD = v; } catch (e) {}
+  document.getElementById('fileLabel').textContent = NAME + '  ·  tool v3.6 (preload + marks)';
+  function fmt(t){const m=Math.floor(t/60);let s=t-m*60;let w=Math.floor(s);let f=Math.round((s-w)*100);if(f===100){f=0;w+=1;}return m+':'+String(w).padStart(2,'0')+'.'+String(f).padStart(2,'0');}
+  function update(){const f=fmt(video.currentTime),p=f.split('.');tcEl.innerHTML=p[0]+'<span class="frac">.'+p[1]+'</span>';const ft=document.getElementById('fsTc');if(ft)ft.textContent=f;}
   video.addEventListener('timeupdate', update);
   video.addEventListener('seeked', update);
   video.addEventListener('loadedmetadata', update);
-  function step(dir){video.currentTime=Math.max(0,video.currentTime+dir/FPS);}
+  function step(dir){video.pause();video.currentTime=Math.max(0,video.currentTime+dir/FPS);}
   function nudge(sec){video.currentTime=Math.max(0,video.currentTime+sec);}
-  function copyTC(){const text=fmt(video.currentTime);const msg=document.getElementById('copiedMsg');const finish=(ok)=>{msg.textContent=ok?('Copied: '+text):('Timestamp: '+text+' (copy failed, select manually)');setTimeout(()=>{msg.textContent='';},3000);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>finish(true)).catch(()=>finish(false));}else{finish(false);}}
-  function enableControls(){document.querySelectorAll('[data-gated]').forEach(b=>b.disabled=false);document.getElementById('copyBtn').disabled=false;}
+  function flash(t){const msg=document.getElementById('copiedMsg');msg.textContent=t;clearTimeout(flash._t);flash._t=setTimeout(()=>{msg.textContent='';},3000);}
+  function writeClip(text,okMsg){
+    const fail=()=>showText(text);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>flash(okMsg)).catch(fail);}else{fail();}
+  }
+  function copyTC(){const t=fmt(video.currentTime);writeClip(t,'Copied: '+t);}
+
+  /* ---- marks ---- */
+  /* every page open starts an empty list; the previous list is kept once, behind '↺ Bring back' */
+  let LAST=[];
+  function load(){const prev=lsGet(KEY,[]);if(prev.length)lsSet(KEY+':last',prev);LAST=lsGet(KEY+':last',[]);marks=[];save();}
+  function restoreLast(){marks=LAST.slice().sort((a,b)=>a.t-b.t);LAST=[];save();try{localStorage.removeItem(KEY+':last');}catch(e){}render();flash('Brought back '+marks.length+' mark'+(marks.length>1?'s':''));}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(marks));}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function addMark(){
+    video.pause();
+    const t=Math.max(0,Math.round((video.currentTime-LEAD)*100)/100);
+    if(LEAD>0)video.currentTime=t;
+    const near=marks.find(m=>Math.abs(m.t-t)<0.5);
+    if(near){flash('Mark '+fmt(near.t)+' is right here: opened it');render(near.id);openQuick(near.id);return;}
+    const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:t,tags:[],note:''};
+    marks.push(m);marks.sort((a,b)=>a.t-b.t);save();render(m.id);flash('Marked '+fmt(t));openQuick(m.id);
+  }
+  let qId=null;
+  function chip(m,g,x){return '<button class="tag'+(m.tags.indexOf(g)>=0?' on':'')+'" onclick="toggleTag(\''+m.id+'\',\''+esc(g)+'\')">'+esc(g)+(x?'<span class="x" onclick="event.stopPropagation();delTag(\''+esc(g)+'\')">✕</span>':'')+'</button>';}
+  function allOpen(){return document.getElementById('allPanel').classList.contains('open');}
+  function drawRows(m){document.getElementById('qTags').innerHTML=SHOWN.map(g=>chip(m,g)).join('')+'<button class="tag more" id="allBtn" onclick="toggleAll()">'+(allOpen()?'all ▴':'all ▾')+'</button>';}
+  function drawStrip(m){const rest=allTags().filter(t=>SHOWN.indexOf(t)<0);
+    document.getElementById('allTags').innerHTML=rest.length?rest.map(g=>chip(m,g,CUSTOM.indexOf(g)>=0)).join(''):'<span class="none">All your tags are in the rows above. Add a new one below.</span>';fadeStrip();}
+  function fadeStrip(){const e=document.getElementById('allTags');e.classList.toggle('end',e.scrollLeft+e.clientWidth>=e.scrollWidth-2);}
+  /* fill at most two rows, 'all' last; tags already on this mark always stay visible */
+  function fitRows(){const m=qId&&byId(qId);if(!m)return;SHOWN=ranked();drawRows(m);
+    const q=document.getElementById('qTags');let guard=60;
+    while(guard--){const tops=[];[...q.children].forEach(k=>{if(tops.indexOf(k.offsetTop)<0)tops.push(k.offsetTop);});if(tops.length<=2)break;
+      let i=SHOWN.length-1;while(i>=0&&m.tags.indexOf(SHOWN[i])>=0)i--;if(i<0)break;SHOWN.splice(i,1);drawRows(m);}
+    drawStrip(m);}
+  function refreshTags(){const m=qId&&byId(qId);if(!m)return;drawRows(m);drawStrip(m);}
+  function toggleAll(){document.getElementById('allPanel').classList.toggle('open');refreshTags();}
+  function addTag(){const i=document.getElementById('newTag');const t=i.value.trim().toLowerCase().replace(/[\'"\\<>&]/g,'').replace(/\s+/g,' ').slice(0,24);if(!t){i.blur();return;}
+    if(CUSTOM.indexOf(t)<0&&BUILTIN.indexOf(t)<0){CUSTOM.unshift(t);lsSet('tl3:custom',CUSTOM);}
+    i.value='';i.blur();const m=qId&&byId(qId);if(m&&m.tags.indexOf(t)<0){m.tags.push(t);save();render();}used(t);
+    document.getElementById('allPanel').classList.remove('open');fitRows();flash('Tag "'+t+'" saved for next time');}
+  function delTag(t){CUSTOM=CUSTOM.filter(x=>x!==t);lsSet('tl3:custom',CUSTOM);delete USE[t];lsSet('tl3:use',USE);fitRows();flash('Tag "'+t+'" removed from the list');}
+  function openQuick(id){const m=byId(id);if(!m)return;qId=id;document.getElementById('qTime').textContent=fmt(m.t);document.getElementById('allPanel').classList.remove('open');const n=document.getElementById('qNote');n.value=m.note;document.getElementById('quick').classList.add('open');wrap.classList.add('qopen');fitRows();}
+  function quickDone(){const n=document.getElementById('qNote');if(qId){setNote(qId,n.value);render();}n.blur();quickEl.classList.remove('kb');placeKb();document.getElementById('quick').classList.remove('open');wrap.classList.remove('qopen');qId=null;
+    video.pause();document.querySelector('.videowrap').scrollIntoView({block:'start',behavior:'smooth'});flash('Saved · tap play to go on');}
+  function listDone(inp){if(inp)inp.blur();flash('Saved');}
+  function moveMark(d){if(!qId)return;const m=byId(qId);if(!m)return;m.t=Math.max(0,Math.round((m.t+d)*100)/100);video.pause();video.currentTime=m.t;marks.sort((a,b)=>a.t-b.t);save();document.getElementById('qTime').textContent=fmt(m.t);render();}
+  function renderLead(){document.getElementById('leadRow').innerHTML='<span>Mark sets the time</span>'+LEADS.map(v=>'<button class="tag'+(v===LEAD?' on':'')+'" onclick="setLead('+v+')">'+v+' s</button>').join('')+'<span>before your tap</span>';}
+  function setLead(v){LEAD=v;try{localStorage.setItem('tl3:lead',String(v));}catch(e){}renderLead();flash('Mark now sets the time '+v+' s before your tap');}
+  /* full screen: the whole player box (video + floating Mark + see-through mark box) */
+  const wrap=document.querySelector('.videowrap'), quickEl=document.getElementById('quick'), quickHome=document.getElementById('copiedMsg');
+  function goFull(){const r=wrap.requestFullscreen||wrap.webkitRequestFullscreen;if(r){const p=r.call(wrap);if(p&&p.catch)p.catch(()=>flash('Full screen not available here'));}}
+  function exitFull(){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document);}
+  function onFs(){const fs=document.fullscreenElement||document.webkitFullscreenElement;if(fs===wrap){wrap.appendChild(quickEl);}else{quickHome.after(quickEl);}if(qId)requestAnimationFrame(fitRows);}
+  /* full screen + keyboard: put the box just above the keyboard; unknown keyboard -> top (class kb alone) */
+  function placeKb(){const fs=document.fullscreenElement||document.webkitFullscreenElement,vv=window.visualViewport;
+    const clear=()=>{quickEl.classList.remove('kbb');quickEl.style.bottom='';quickEl.style.maxHeight='';};
+    if(!quickEl.classList.contains('kb')||fs!==wrap||!vv){clear();return;}
+    const visBottom=vv.offsetTop+vv.height, kbOpen=(screen.height-vv.height)>180;
+    if(!kbOpen){clear();return;}
+    const r=wrap.getBoundingClientRect();quickEl.classList.add('kbb');
+    quickEl.style.bottom=Math.max(8,Math.round(r.bottom-visBottom+8))+'px';quickEl.style.maxHeight=Math.max(160,Math.round(vv.height-16))+'px';
+    const a=document.activeElement;if(a&&quickEl.contains(a)&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}
+  if(window.visualViewport){visualViewport.addEventListener('resize',placeKb);visualViewport.addEventListener('scroll',placeKb);}
+  let lastW=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth!==lastW){lastW=window.innerWidth;if(qId)requestAnimationFrame(fitRows);}});
+  document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+  function render(focusId){
+    const list=document.getElementById('markList');
+    document.getElementById('markCount').textContent=marks.length?('· '+marks.length):'';
+    document.getElementById('copyAllBtn').disabled=!marks.length;
+    document.getElementById('clearBtn').disabled=!marks.length;
+    if(!marks.length){list.innerHTML='<p class="empty">No marks yet. Tap Mark at each problem.</p>'+(LAST.length?'<button class="ghost restore" id="restoreBtn" onclick="restoreLast()">↺ Bring back the '+LAST.length+' mark'+(LAST.length>1?'s':'')+' from last time</button>':'');return;}
+    list.innerHTML=marks.map(m=>'<div class="mark" data-id="'+m.id+'">'+
+      '<div class="mrow"><button class="mtime" onclick="jump(\''+m.id+'\')">'+fmt(m.t)+'</button><span class="grow"></span>'+
+      '<button class="medit" onclick="editMark(\''+m.id+'\')">✎ tags</button><button class="mdel" aria-label="Delete mark" onclick="askDelete(\''+m.id+'\')">✕</button></div>'+
+      (m.tags.length?'<div class="mtags">'+m.tags.map(g=>'<span class="tag on">'+esc(g)+'</span>').join('')+'</div>':'')+
+      '<div class="noterow"><input class="note" type="text" enterkeyhint="done" placeholder="a few words (optional)" value="'+esc(m.note)+'" oninput="setNote(\''+m.id+'\',this.value)" onkeydown="if(event.key===\'Enter\'||event.keyCode===13){event.preventDefault();listDone(this);}"><button class="ok" aria-label="Done" onclick="listDone(this.previousElementSibling)">↵</button></div>'+
+      '</div>').join('');
+  }
+  function byId(id){return marks.find(m=>m.id===id);}
+  function editMark(id){const m=byId(id);if(!m)return;video.pause();video.currentTime=m.t;openQuick(id);quickEl.scrollIntoView({block:'center',behavior:'smooth'});}
+  function jump(id){const m=byId(id);if(!m)return;video.pause();video.currentTime=m.t;window.scrollTo({top:0,behavior:'smooth'});}
+  function toggleTag(id,g){const m=byId(id);if(!m)return;const i=m.tags.indexOf(g);if(i>=0)m.tags.splice(i,1);else{m.tags.push(g);used(g);}save();
+    if(qId===id){const s=document.getElementById('allTags').scrollLeft;refreshTags();document.getElementById('allTags').scrollLeft=s;fadeStrip();}render();}
+  function setNote(id,v){const m=byId(id);if(!m)return;m.note=v;save();}
+  function listText(){
+    const lines=marks.map(m=>{const tg=m.tags.join(', ');const n=m.note.trim();return fmt(m.t)+(tg?' '+tg:'')+(n?(tg?' — ':' ')+n:'');});
+    return NAME+'\n'+lines.join('\n');
+  }
+  function copyAll(){if(!marks.length)return;writeClip(listText(),'Copied '+marks.length+' mark'+(marks.length>1?'s':'')+' — paste in chat');}
+
+  /* ---- own sheets ---- */
+  function openSheet(html){document.getElementById('sheet').innerHTML=html;document.getElementById('sheetBack').classList.add('open');}
+  function closeSheet(){document.getElementById('sheetBack').classList.remove('open');}
+  function askDelete(id){const m=byId(id);if(!m)return;openSheet('<p>Delete the mark at <b>'+fmt(m.t)+'</b>?</p><div class="row"><button class="ghost" onclick="closeSheet()">Cancel</button><button onclick="doDelete(\''+id+'\')">Delete</button></div>');}
+  function doDelete(id){marks=marks.filter(m=>m.id!==id);save();render();closeSheet();if(qId===id){qId=null;document.getElementById('quick').classList.remove('open');wrap.classList.remove('qopen');}}
+  function askClear(){openSheet('<p>Clear all '+marks.length+' marks for this video?</p><div class="row"><button class="ghost" onclick="closeSheet()">Cancel</button><button onclick="doClear()">Clear</button></div>');}
+  function doClear(){marks=[];save();render();closeSheet();qId=null;document.getElementById('quick').classList.remove('open');wrap.classList.remove('qopen');}
+  function showText(text){openSheet('<p>Copy did not work here. Select the text and copy it:</p><textarea id="ta" readonly>'+esc(text)+'</textarea><div class="row"><button class="ghost" onclick="closeSheet()">Close</button><button onclick="var t=document.getElementById(\'ta\');t.focus();t.select();t.setSelectionRange(0,99999)">Select all</button></div>');}
+
+  function enableControls(){document.querySelectorAll('[data-gated]').forEach(b=>b.disabled=false);document.getElementById('copyBtn').disabled=false;document.getElementById('markBtn').disabled=false;}
   function revealPlayer(){overlay.classList.add('hidden');enableControls();}
   async function preloadFull(){
     if (VIDEO_URL.indexOf('__VIDEO_URL__') !== -1) { loadingLabel.textContent = 'No video: open with ?src=<video url>'; pctEl.textContent = '—'; return; }
@@ -129,7 +355,13 @@
       video.load();
     }
   }
-  preloadFull();
+  document.getElementById('qNote').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();quickDone();}});
+  document.getElementById('qNote').addEventListener('input',e=>{if(qId){setNote(qId,e.target.value);const li=document.querySelector('[data-id="'+qId+'"] .note');if(li)li.value=e.target.value;}});
+  video.addEventListener('play',()=>{if(qId)video.pause();});
+  ['qNote','newTag'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('focus',()=>{quickEl.classList.add('kb');placeKb();setTimeout(placeKb,350);});el.addEventListener('blur',()=>setTimeout(()=>{if(!quickEl.contains(document.activeElement)||document.activeElement.tagName!=='INPUT'){quickEl.classList.remove('kb');placeKb();}},50));});
+  document.getElementById('allTags').addEventListener('scroll',fadeStrip,{passive:true});
+  document.getElementById('newTag').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();addTag();}});
+  load(); render(); renderLead(); preloadFull();
 </script>
 </body>
 </html>
