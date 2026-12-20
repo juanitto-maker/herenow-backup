@@ -733,6 +733,18 @@
   .slide-scale { background: linear-gradient(180deg, #050810 0%, var(--abyss-dark) 100%); }
   .slide-locations { background: radial-gradient(ellipse at 50% 80%, rgba(0, 180, 216, 0.06) 0%, transparent 50%), var(--abyss-dark); }
   .slide-cta { background: radial-gradient(ellipse at 50% 50%, rgba(0, 180, 216, 0.1) 0%, transparent 60%), var(--abyss-dark); }
+
+  /* SLIDE 12: CONTACT */
+  .slide-contact { background: radial-gradient(ellipse at 50% 30%, rgba(0, 180, 216, 0.1) 0%, transparent 60%), var(--abyss-dark); }
+  .card-link { text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s; }
+  .card-link:hover, .card-link:focus-visible { border-color: var(--ocean-cyan); outline: none; }
+  .card-link:active { transform: scale(0.98); }
+  .card-url { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--ocean-cyan); word-break: break-all; }
+  .contact-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .contact-btn { border-radius: 12px; font-family: inherit; }
+  .contact-actions .btn-primary { background: linear-gradient(135deg, var(--ocean-cyan), var(--deep-blue)); }
+  .toast { position: fixed; left: 50%; bottom: 4.5rem; transform: translate(-50%, 12px); background: rgba(0, 180, 216, 0.95); color: #021018; font-size: 0.85rem; font-weight: 600; padding: 0.55rem 1.1rem; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 1100; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 <meta property="og:title" content="Deep Data Submersible Datacenter" />
 <meta property="og:description" content="A submersible datacenter technology that uses lake water as a passive heatsink to reduce cooling energy, water waste, and carbon emissions." />
@@ -1234,9 +1246,53 @@
     </div>
   </section>
   
+  
+  <!-- SLIDE 12: CONTACT -->
+  <section class="slide slide-contact">
+    <div class="slide-inner">
+      <div class="badge">Contact</div>
+      <h2>Open for review and questions</h2>
+      <p class="lead">DeepData is a published concept (defensive publication), open for feedback and collaboration.</p>
+
+      <div class="cards">
+        <a class="card card-link" href="https://zenodo.org/records/19429024" target="_blank" rel="noopener">
+          <div class="card-icon">📄</div>
+          <div class="card-body">
+            <h4>Technical paper</h4>
+            <span class="card-url">zenodo.org/records/19429024</span>
+          </div>
+        </a>
+        <a class="card card-link" href="https://deepdata.dav-llc.com/" target="_blank" rel="noopener">
+          <div class="card-icon">🌐</div>
+          <div class="card-body">
+            <h4>Web page</h4>
+            <span class="card-url">deepdata.dav-llc.com</span>
+          </div>
+        </a>
+        <a class="card card-link" href="mailto:contact@dav-llc.com">
+          <div class="card-icon">✉️</div>
+          <div class="card-body">
+            <h4>Email</h4>
+            <span class="card-url">contact@dav-llc.com</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn btn-primary contact-btn" href="mailto:contact@dav-llc.com">Write to contact@dav-llc.com</a>
+        <button type="button" class="btn btn-secondary contact-btn" id="copyBtn">Copy address</button>
+      </div>
+
+      <div class="footer-meta">
+        <p>Arch. Alexandru-Ioan Nistoroiu - digitalAIventures LLC</p>
+      </div>
+    </div>
+  </section>
+  
 </div>
 
-<div class="slide-counter" id="counter">1 / 11</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+<div class="slide-counter" id="counter">1 / 12</div>
 <div class="nav-dots" id="navDots"></div>
 
 <script>
@@ -1244,7 +1300,7 @@
   const navDots = document.getElementById('navDots');
   const counter = document.getElementById('counter');
   
-  const totalSlides = 11;
+  const totalSlides = 12;
   let currentSlide = 0;
   let touchStartX = 0;
   let touchEndX = 0;
@@ -1279,7 +1335,37 @@
     if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
   }, { passive: true });
   
+  const COPY_TEXT = 'contact@dav-llc.com';
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast() {
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+  }
+  function legacyCopy() {
+    const ta = document.createElement('textarea');
+    ta.value = COPY_TEXT;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, COPY_TEXT.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(COPY_TEXT).then(showToast, () => { if (legacyCopy()) showToast(); });
+    } else if (legacyCopy()) {
+      showToast();
+    }
+  });
+
   document.addEventListener('keydown', e => {
+    if (e.key === ' ' && e.target.closest && e.target.closest('.contact-actions')) return;
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
   });
